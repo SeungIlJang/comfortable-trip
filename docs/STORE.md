@@ -13,16 +13,16 @@
 | 버전 | 확인 | versionCode 1, versionName 1.0.0 (`android/app/build.gradle`). 다시 올릴 때마다 versionCode를 1씩 올린다 |
 | 대상 SDK | 확인 | targetSdk 36, compileSdk 36, minSdk 24 (Android 7.0 이상) |
 | 릴리스 AAB 빌드 | 확인 | `cd android; ./gradlew bundleRelease` 성공 → `android/app/build/outputs/bundle/release/app-release.aab` (약 6MB) |
-| 릴리스 서명 | **할 일** | 업로드 키가 아직 없다. 아래 2번. 키 없이 만든 AAB는 Play Console이 받지 않는다 |
+| 릴리스 서명 | **할 일** | 업로드 키가 아직 없다. 아래 2번. 다른 PC에서 GitHub로 소스를 받아 빌드하므로 키도 그 PC에서 만든다. 키 없이 만든 AAB는 Play Console이 받지 않는다 |
 | 16KB 페이지 크기 | 해당 없음 | AAB에 네이티브 라이브러리(.so)가 없다 |
 | 권한 | 확인 | INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, WAKE_LOCK, ACCESS_NETWORK_STATE, FOREGROUND_SERVICE(업데이트 플러그인의 WorkManager가 넣음. 유형을 선언한 포그라운드 서비스는 없어 Console 신고 대상 아님). 정확한 알람 권한은 뺐다. 위치·카메라·연락처·광고 ID 없음 |
 | 백업 | 확인 | allowBackup=false, 기기 간 이전 제외 |
 | 디버그 설정 | 확인 | 릴리스는 debuggable 아님. 시각을 고정하는 개발용 기능은 개발 빌드에서만 동작(`import.meta.env.DEV`) |
 | 통신 | 확인 | https만(androidScheme https, cleartext 허용 없음). 업데이트 플러그인 통계 끔(`statsUrl: ''`, AAB 안의 capacitor.config.json에서 확인) |
-| 개인정보처리방침 | **게시 필요** | `public/privacy.html`을 만들었다. 사이트를 GitHub Pages에 올려야 주소(`https://seungiljang.github.io/comfortable-trip/privacy.html`)가 열린다. 문의처로 적은 GitHub 저장소(SeungIlJang/comfortable-trip)도 그때 생긴다 |
+| 개인정보처리방침 | 확인 | GitHub Pages에 게시됨: `https://seungiljang.github.io/comfortable-trip/privacy.html` (2026-12-16 응답 200). 문의처는 GitHub 저장소 SeungIlJang/comfortable-trip의 Issues |
 | 스토어 그래픽 | 확인 | 아이콘 512, 그래픽 이미지 1024×500, 휴대전화 스크린샷 6장(1080×1920) |
 | 실제 기기 실행 | **할 일** | 아직 한 번도 휴대폰에서 실행하지 않았다. 올리기 전에 `docs/DEVICE_CHECKS.md`를 따라 확인한다(특히 파일 가져오기, 알림, 파일로 저장, 뒤로 가기) |
-| 라이브 업데이트 | **게시 뒤 확인** | 사이트가 없으면 앱은 "최신 버전 정보를 받지 못했어요"라고만 하고 그대로 동작한다 |
+| 라이브 업데이트 | 사이트 확인 | `ota/latest.json`과 번들 zip이 게시됨(응답 200, 크기 일치). 실제 기기에서 받는 것은 아직 확인하지 않았다 |
 | 테스트 | 확인 | `npm test` 114개 통과 |
 
 ## 2. 업로드 키 만들기와 서명 (한 번만)
