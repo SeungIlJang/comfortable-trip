@@ -26,6 +26,7 @@ const routes = [
   { path: '/edit/check/:id', component: () => import('../views/edit/EditCheckView.vue'), meta: { trip: true } },
   { path: '/edit/guide/:id', component: () => import('../views/edit/EditGuideView.vue'), meta: { trip: true } },
   { path: '/licenses', component: () => import('../views/LicensesView.vue') },
+  { path: '/notifications', component: () => import('../views/NotificationsView.vue') },
   { path: '/settings', component: () => import('../views/SettingsView.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' }
 ]

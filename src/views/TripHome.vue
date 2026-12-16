@@ -60,6 +60,7 @@ const whenText = entry => [entry.date ? dateLabel(entry.date) : entry.kind === '
     <div class="top-bar">
       <RouterLink class="btn compact" to="/trips"><Icon name="luggage" :size="20" />{{ tripStore.trips.length > 1 ? `내 여행 ${tripStore.trips.length}개` : '내 여행' }}</RouterLink>
       <div style="display:flex;gap:4px">
+        <RouterLink class="icon-button" to="/notifications" aria-label="알림 내용 보기"><Icon name="bell" /></RouterLink>
         <RouterLink class="icon-button" to="/trip" aria-label="여행 고치기·내보내기"><Icon name="file-text" /></RouterLink>
         <RouterLink class="icon-button" to="/settings" aria-label="설정"><Icon name="settings" /></RouterLink>
       </div>

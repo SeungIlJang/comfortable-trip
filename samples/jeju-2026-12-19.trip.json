@@ -1,0 +1,664 @@
+{
+  "format": "modu-trip",
+  "version": 1,
+  "trip": {
+    "title": "제주 2박 3일",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-21",
+    "homeTimezone": "Asia/Seoul",
+    "travelers": null,
+    "destinations": [
+      {
+        "id": "jeju",
+        "name": "제주",
+        "country": "대한민국",
+        "timezone": "Asia/Seoul",
+        "startDate": "2026-12-19",
+        "endDate": "2026-12-21"
+      }
+    ]
+  },
+  "bookings": [
+    {
+      "id": "b1",
+      "type": "flight",
+      "title": "서울 → 제주",
+      "provider": null,
+      "decided": true,
+      "candidates": [],
+      "start": {
+        "place": null,
+        "date": "2026-12-19",
+        "time": "12:10",
+        "timezone": "Asia/Seoul"
+      },
+      "end": {
+        "place": "제주공항",
+        "date": "2026-12-19",
+        "time": "13:30",
+        "timezone": "Asia/Seoul"
+      },
+      "purchase": {
+        "status": "unknown",
+        "deadline": null,
+        "where": null,
+        "url": null
+      },
+      "price": null,
+      "confirmation": null,
+      "notes": null,
+      "guideId": null,
+      "links": [],
+      "source": "12:10 비행기 → 13:30 제주 도착"
+    },
+    {
+      "id": "b2",
+      "type": "flight",
+      "title": "제주 → 서울",
+      "provider": null,
+      "decided": true,
+      "candidates": [],
+      "start": {
+        "place": "제주공항",
+        "date": "2026-12-21",
+        "time": "19:40",
+        "timezone": "Asia/Seoul"
+      },
+      "end": {
+        "place": "서울",
+        "date": "2026-12-21",
+        "time": "21:00",
+        "timezone": "Asia/Seoul"
+      },
+      "purchase": {
+        "status": "unknown",
+        "deadline": null,
+        "where": null,
+        "url": null
+      },
+      "price": null,
+      "confirmation": null,
+      "notes": null,
+      "guideId": null,
+      "links": [],
+      "source": "19:40 제주 → 21:00 서울"
+    },
+    {
+      "id": "b3",
+      "type": "car",
+      "title": "렌터카",
+      "provider": null,
+      "decided": true,
+      "candidates": [],
+      "start": {
+        "place": null,
+        "date": "2026-12-19",
+        "time": "14:00",
+        "timezone": "Asia/Seoul"
+      },
+      "end": {
+        "place": null,
+        "date": "2026-12-21",
+        "time": "18:00",
+        "timezone": "Asia/Seoul"
+      },
+      "purchase": {
+        "status": "unknown",
+        "deadline": null,
+        "where": null,
+        "url": null
+      },
+      "price": null,
+      "confirmation": null,
+      "notes": "반납 전 연료를 확인한다",
+      "guideId": null,
+      "links": [],
+      "source": "14:00 렌터카 확인 및 이동"
+    },
+    {
+      "id": "b4",
+      "type": "lodging",
+      "title": "1일차 숙소",
+      "provider": null,
+      "decided": false,
+      "candidates": [
+        {
+          "name": "성산 스테이",
+          "note": null
+        },
+        {
+          "name": "오션 1204 펜션",
+          "note": null
+        }
+      ],
+      "start": {
+        "place": null,
+        "date": "2026-12-19",
+        "time": "15:00",
+        "timezone": "Asia/Seoul"
+      },
+      "end": {
+        "place": null,
+        "date": "2026-12-20",
+        "time": null,
+        "timezone": "Asia/Seoul"
+      },
+      "purchase": {
+        "status": "todo",
+        "deadline": null,
+        "where": null,
+        "url": null
+      },
+      "price": null,
+      "confirmation": null,
+      "notes": null,
+      "guideId": null,
+      "links": [],
+      "source": "숙소: 성산 스테이 or 오션 1204 펜션"
+    },
+    {
+      "id": "b5",
+      "type": "lodging",
+      "title": "2일차 숙소",
+      "provider": null,
+      "decided": false,
+      "candidates": [
+        {
+          "name": "더파스텔",
+          "note": null
+        },
+        {
+          "name": "호텔화인제주",
+          "note": null
+        }
+      ],
+      "start": {
+        "place": null,
+        "date": "2026-12-20",
+        "time": null,
+        "timezone": "Asia/Seoul"
+      },
+      "end": {
+        "place": null,
+        "date": "2026-12-21",
+        "time": null,
+        "timezone": "Asia/Seoul"
+      },
+      "purchase": {
+        "status": "todo",
+        "deadline": null,
+        "where": null,
+        "url": null
+      },
+      "price": null,
+      "confirmation": null,
+      "notes": null,
+      "guideId": null,
+      "links": [],
+      "source": "숙소: 더파스텔 or 호텔화인제주"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-19",
+      "title": "제주 도착 · 올레 3코스",
+      "destinationId": "jeju",
+      "options": [],
+      "items": [
+        {
+          "id": "d1-1",
+          "time": "12:10",
+          "endTime": null,
+          "timezone": null,
+          "title": "제주행 비행기 출발",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b1",
+          "guideId": null,
+          "links": [],
+          "source": "12:10 비행기"
+        },
+        {
+          "id": "d1-2",
+          "time": "13:30",
+          "endTime": null,
+          "timezone": null,
+          "title": "제주 도착",
+          "place": "제주공항",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b1",
+          "guideId": null,
+          "links": [],
+          "source": "13:30 제주 도착"
+        },
+        {
+          "id": "d1-3",
+          "time": "14:00",
+          "endTime": null,
+          "timezone": null,
+          "title": "렌터카 확인 후 이동",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b3",
+          "guideId": null,
+          "links": [],
+          "source": "14:00 렌터카 확인 및 이동"
+        },
+        {
+          "id": "d1-4",
+          "time": "15:00",
+          "endTime": null,
+          "timezone": null,
+          "title": "숙소 입실",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b4",
+          "guideId": null,
+          "links": [],
+          "source": "15:00 숙소 입실"
+        },
+        {
+          "id": "d1-5",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "올레 3코스 부분 산책",
+          "place": "올레 3코스",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "올레 3코스: 부분 산책"
+        },
+        {
+          "id": "d1-6",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "저녁 식사",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [
+            {
+              "name": "막내해녀",
+              "note": null
+            },
+            {
+              "name": "좀녀와농부",
+              "note": null
+            }
+          ],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "막내해녀/좀녀와농부 중"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "제주 동쪽·남쪽",
+      "destinationId": "jeju",
+      "options": [
+        {
+          "id": "a",
+          "title": "A안. 올레 9코스",
+          "condition": null
+        },
+        {
+          "id": "b",
+          "title": "B안. 한라산 영실코스(윗세오름)",
+          "condition": null
+        }
+      ],
+      "items": [
+        {
+          "id": "d2-a1",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "올레 9코스 걷기",
+          "place": "올레 9코스",
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "올레 9코스"
+        },
+        {
+          "id": "d2-a2",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "산방산",
+          "place": "산방산",
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "이후 산방산 → 탄산온천"
+        },
+        {
+          "id": "d2-a3",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "탄산온천",
+          "place": "산방산 탄산온천",
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "이후 산방산 → 탄산온천"
+        },
+        {
+          "id": "d2-a4",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "2일차 숙소로",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": "b5",
+          "guideId": null,
+          "links": [],
+          "source": "숙소: 더파스텔 or 호텔화인제주"
+        },
+        {
+          "id": "d2-b1",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "한라산 영실코스(윗세오름)",
+          "place": "한라산 영실코스",
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "한라산 영실코스(윗세오름)"
+        },
+        {
+          "id": "d2-b2",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "산방산",
+          "place": "산방산",
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "이후 산방산 → 탄산온천"
+        },
+        {
+          "id": "d2-b3",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "탄산온천",
+          "place": "산방산 탄산온천",
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "이후 산방산 → 탄산온천"
+        },
+        {
+          "id": "d2-b4",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "2일차 숙소로",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": "b5",
+          "guideId": null,
+          "links": [],
+          "source": "숙소: 더파스텔 or 호텔화인제주"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "산책·카페·제주 구경 후 귀가",
+      "destinationId": "jeju",
+      "options": [],
+      "items": [
+        {
+          "id": "d3-1",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "산책·커피·사진",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "산책 & 커피 & 사진"
+        },
+        {
+          "id": "d3-2",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "마노르블랑",
+          "place": "마노르블랑",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "마노르블랑"
+        },
+        {
+          "id": "d3-3",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "동백 구경",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [
+            {
+              "name": "카멜리아힐",
+              "note": null
+            },
+            {
+              "name": "제주동백수목원",
+              "note": null
+            }
+          ],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "카멜리아힐 or 제주동백수목원"
+        },
+        {
+          "id": "d3-4",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "비자림",
+          "place": "비자림",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "비자림"
+        },
+        {
+          "id": "d3-5",
+          "time": null,
+          "endTime": null,
+          "timezone": null,
+          "title": "으뜨미 우럭정식",
+          "place": "으뜨미",
+          "address": "제주시 구좌읍 중산간동로 2287",
+          "detail": "지난 제주 여행 때 지나가다 저장해 둔 곳",
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "으뜨미(우럭정식)"
+        },
+        {
+          "id": "d3-6",
+          "time": "18:00",
+          "endTime": null,
+          "timezone": null,
+          "title": "렌터카 반납",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b3",
+          "guideId": null,
+          "links": [],
+          "source": "6:00 렌터카 반납 확인"
+        },
+        {
+          "id": "d3-7",
+          "time": "19:40",
+          "endTime": null,
+          "timezone": null,
+          "title": "제주 출발",
+          "place": "제주공항",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b2",
+          "guideId": null,
+          "links": [],
+          "source": "19:40 제주 → 21:00 서울"
+        },
+        {
+          "id": "d3-8",
+          "time": "21:00",
+          "endTime": null,
+          "timezone": null,
+          "title": "서울 도착",
+          "place": "서울",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b2",
+          "guideId": null,
+          "links": [],
+          "source": "19:40 제주 → 21:00 서울"
+        },
+        {
+          "id": "d3-9",
+          "time": "22:00",
+          "endTime": null,
+          "timezone": null,
+          "title": "집 도착",
+          "place": "집",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "links": [],
+          "source": "이동 → 22:00 집"
+        }
+      ]
+    }
+  ],
+  "guides": [],
+  "checklist": [],
+  "notes": [],
+  "review": [
+    {
+      "ref": "d3-6",
+      "question": "'6:00 렌터카 반납'을 저녁 18:00으로 넣었어요. 맞나요?",
+      "options": [
+        "18:00이 맞아요",
+        "다른 시각이에요"
+      ]
+    },
+    {
+      "ref": "d3-5",
+      "question": "으뜨미 주소를 예전 계획의 구좌읍 중산간동로 2287로 넣었어요. 저장한 곳이 맞나요?",
+      "options": [
+        "맞아요",
+        "아니에요"
+      ]
+    },
+    {
+      "ref": "b1",
+      "question": "출발 공항이 계획에 없어요. 어디서 타나요?",
+      "options": [
+        "김포",
+        "인천",
+        "그 밖의 공항"
+      ]
+    },
+    {
+      "ref": "b3",
+      "question": "렌터카를 어디서 받고 어디에 반납하나요?",
+      "options": []
+    },
+    {
+      "ref": "trip",
+      "question": "여행 인원이 계획에 없어요.",
+      "options": []
+    }
+  ]
+}
