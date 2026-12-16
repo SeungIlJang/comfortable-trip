@@ -8,9 +8,17 @@
 //   departure  출발일 07:00(첫 일정이 이르면 90분 전, 첫 일정의 시간대). 안 챙긴 것이 있으면 맨 앞에(없으면 못 떠나는 것 먼저)
 //   daily      여행 둘째 날부터 매일 08:00(그날 첫 일정이 이르면 60분 전, 그날 시간대). 그날 첫 일정.
 //              A안·B안을 아직 안 골랐으면 고르라고 한다
-// 이미 지난 시각은 넣지 않는다(늦게 가져온 경우 홈이 남은 준비를 바로 보여 준다). iOS 제한(64개) 때문에 가까운 60개만.
+//   bookings   시각이 있는 예약의 시작 전: 항공 180분, 열차·버스·배 60분, 식당·체험·입장권·렌터카 30분 (그곳 시각).
+//              안 샀으면 맨 앞에 적고, 타는 곳·예약번호를 함께. 고르지 않은 안에서만 쓰는 예약은 뺀다. 교통패스는 시각이 없어 뺀다
+//   checkout   숙소 체크아웃 60분 전
+//   undecided  후보가 남은(아직 안 정한) 식당·일정의 2시간 전
+//   items      (기본 꺼짐) 예약이 없는 일반 일정 10분 전
+//   evening    (기본 꺼짐) 여행 중 매일 21:00 내일 미리보기(내일 첫 일정, 안 고르기)
+// 이미 지난 시각은 넣지 않는다(늦게 가져온 경우 홈이 남은 준비를 바로 보여 준다). iOS 제한(64개) 때문에 60개만:
+// 넘치면 일반 일정·저녁 미리보기보다 나머지(예약·체크아웃 등)를 먼저 남기고, 같은 무리 안에서는 가까운 것부터.
 import { zonedToInstant, addDays } from '../time/zoned.js'
-import { tripBounds, phaseOf, dayTimezone, activeItems, needsChoice, itemTimezone } from '../trip/timeline.js'
+import { tripBounds, phaseOf, dayTimezone, activeItems, needsChoice, itemTimezone, itemSpan } from '../trip/timeline.js'
+import { itemUndecided, bookingUndecided } from '../trip/decide.js'
 import { packingLeft, packingMessage, isEssential, PACKING, TASKS } from '../trip/checklist.js'
 import { dateLabel } from '../utils/format.js'
 
@@ -23,8 +31,21 @@ export const DEFAULT_NOTIFY = Object.freeze({
   packing: { on: true, slots: [{ daysBefore: 3, time: '09:00', on: true }, { daysBefore: 1, time: '20:00', on: true }] },
   tasks: { on: true, daysBefore: 1, time: '09:00' },
   departure: { on: true, time: '07:00', leadMinutes: 90 },
-  daily: { on: true, time: '08:00', leadMinutes: 60 }
+  daily: { on: true, time: '08:00', leadMinutes: 60 },
+  bookings: { on: true, flightMinutes: 180, moveMinutes: 60, otherMinutes: 30 },
+  checkout: { on: true, leadMinutes: 60 },
+  undecided: { on: true, leadMinutes: 120 },
+  items: { on: false, leadMinutes: 10 },
+  evening: { on: false, time: '21:00' }
 })
+
+export const KINDS = ['buy', 'packing', 'tasks', 'departure', 'daily', 'bookings', 'checkout', 'undecided', 'items', 'evening']
+// 60개를 넘칠 때 나중에 버리는 것
+const OPTIONAL_KINDS = new Set(['items', 'evening'])
+// 예약 종류별로 몇 분 전에 알릴지 (pass는 시각이 없는 것이 보통이라 알리지 않는다)
+const FLIGHT = new Set(['flight'])
+const MOVE = new Set(['train', 'bus', 'ferry'])
+const OTHER = new Set(['restaurant', 'activity', 'ticket', 'car', 'other'])
 
 const copy = value => JSON.parse(JSON.stringify(value))
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -34,7 +55,7 @@ export function mergeNotify(saved) {
   const result = copy(DEFAULT_NOTIFY)
   if (!isObject(saved)) return result
   for (const key of ['enabled', 'asked']) if (typeof saved[key] === 'boolean') result[key] = saved[key]
-  for (const kind of ['buy', 'packing', 'tasks', 'departure', 'daily']) {
+  for (const kind of KINDS) {
     const from = saved[kind]
     if (!isObject(from)) continue
     const to = result[kind]
@@ -42,6 +63,9 @@ export function mergeNotify(saved) {
     if (validTime(from.time)) to.time = from.time
     if (Number.isInteger(from.daysBefore) && from.daysBefore >= 0 && from.daysBefore <= 30) to.daysBefore = from.daysBefore
     if (Number.isInteger(from.leadMinutes) && from.leadMinutes >= 0 && from.leadMinutes <= 240) to.leadMinutes = from.leadMinutes
+    for (const key of ['flightMinutes', 'moveMinutes', 'otherMinutes']) {
+      if (key in to && Number.isInteger(from[key]) && from[key] >= 0 && from[key] <= 480) to[key] = from[key]
+    }
     if (to.slots && Array.isArray(from.slots)) {
       to.slots = to.slots.map((slot, index) => {
         const other = from.slots[index]
@@ -187,6 +211,87 @@ function tripEntries(record, notify, prefix) {
     })
   }
 
+  // ---- 여행 중: 계획대로 움직이게 ----
+  const minutes = value => value * 60000
+  // 예약을 쓰는 일정이 모두 고르지 않은 안에 있으면 그 예약은 알리지 않는다
+  const usedBy = new Map()
+  for (const day of doc.days) for (const item of day.items) if (item.bookingId) (usedBy.get(item.bookingId) ?? usedBy.set(item.bookingId, []).get(item.bookingId)).push({ day, item })
+  const activeBooking = booking => {
+    const uses = usedBy.get(booking.id)
+    return !uses || uses.some(({ day, item }) => activeItems(day, chosen).includes(item))
+  }
+  const pointAt = (point, booking) => {
+    if (!point?.date || !point.time) return null
+    const use = usedBy.get(booking.id)?.[0]
+    const tz = point.timezone ?? (use ? itemTimezone(doc, use.day, use.item) : null) ?? home
+    return { at: zonedToInstant(point.date, point.time, tz), tz }
+  }
+
+  if (notify.bookings.on) {
+    for (const booking of doc.bookings) {
+      const lead = FLIGHT.has(booking.type) ? notify.bookings.flightMinutes : MOVE.has(booking.type) ? notify.bookings.moveMinutes : OTHER.has(booking.type) ? notify.bookings.otherMinutes : null
+      const start = lead === null ? null : pointAt(booking.start, booking)
+      if (!start || !activeBooking(booking)) continue
+      const lines = []
+      // 안 정한 예약은 "샀다"보다 "어디로"가 먼저. 표·탈것은 "샀다", 식당·체험 등은 "예약했다"
+      if (bookingUndecided(booking)) lines.push('아직 어디로 할지 안 정했어요')
+      else if (booking.purchase.status !== 'done') lines.push(`아직 ${FLIGHT.has(booking.type) || MOVE.has(booking.type) || booking.type === 'ticket' ? '샀다고' : '예약했다고'} 표시하지 않았어요`)
+      if (booking.start.place) lines.push(`${MOVE.has(booking.type) || FLIGHT.has(booking.type) ? '타는 곳' : '장소'}: ${booking.start.place}`)
+      if (booking.confirmation) lines.push(`예약번호 ${booking.confirmation}`)
+      const title = `${booking.start.time} ${booking.title}${lead ? ` · ${lead >= 60 && lead % 60 === 0 ? `${lead / 60}시간` : `${lead}분`} 전` : ''}`
+      add(`booking|${booking.id}`, 'bookings', start.at - minutes(lead), title, lines.join('\n') || (booking.provider ?? booking.title), `/buy/${booking.id}`)
+    }
+  }
+
+  if (notify.checkout.on) {
+    for (const booking of doc.bookings) {
+      if (booking.type !== 'lodging') continue
+      const end = pointAt(booking.end, booking)
+      if (!end) continue
+      add(`checkout|${booking.id}`, 'checkout', end.at - minutes(notify.checkout.leadMinutes), `${booking.end.time} 체크아웃`, `${booking.provider ?? booking.title}${booking.end.place && booking.end.place !== (booking.provider ?? booking.title) ? ` · ${booking.end.place}` : ''}\n짐을 챙겨 주세요`, `/buy/${booking.id}`)
+    }
+  }
+
+  if (notify.undecided.on) {
+    for (const booking of doc.bookings) {
+      const start = bookingUndecided(booking) && activeBooking(booking) ? pointAt(booking.start, booking) : null
+      if (!start) continue
+      add(`undecided|${booking.id}`, 'undecided', start.at - minutes(notify.undecided.leadMinutes), `${booking.title}: 아직 안 정했어요`, `${booking.start.time} 전에 정해 주세요. 후보: ${names(booking.candidates, candidate => candidate.name)}`, `/buy/${booking.id}`)
+    }
+    for (const day of doc.days) {
+      for (const item of activeItems(day, chosen)) {
+        if (!item.time || !itemUndecided(item)) continue
+        const at = itemSpan(doc, day, item).start
+        add(`undecided|${item.id}`, 'undecided', at - minutes(notify.undecided.leadMinutes), `${item.title}: 아직 안 정했어요`, `${item.time} 전에 정해 주세요. 후보: ${names(item.candidates, candidate => candidate.name)}`, `/days/item/${item.id}`)
+      }
+    }
+  }
+
+  if (notify.items.on) {
+    for (const day of doc.days) {
+      for (const item of activeItems(day, chosen)) {
+        if (!item.time || item.bookingId) continue
+        const at = itemSpan(doc, day, item).start
+        add(`item|${item.id}`, 'items', at - minutes(notify.items.leadMinutes), `${item.time} ${item.title}`, item.place ?? item.detail ?? '', `/days/item/${item.id}`)
+      }
+    }
+  }
+
+  if (notify.evening.on) {
+    doc.days.forEach((day, index) => {
+      const next = doc.days[index + 1]
+      if (!next) return
+      const choose = needsChoice(next, chosen)
+      const first = firstTimed(doc, next, choose ? next.items : activeItems(next, chosen))
+      const at = zonedToInstant(day.date, notify.evening.time, dayTimezone(doc, day))
+      const label = `${index + 2}일차 · ${dateLabel(next.date)}`
+      const lines = []
+      if (choose) lines.push(`계획을 골라 주세요: ${next.options.map(option => option.title).join(' / ')}`)
+      if (first) lines.push(`첫 일정 ${first.item.time} ${first.item.title}`)
+      if (lines.length) add(`evening|${day.date}`, 'evening', at, `내일 ${label}`, lines.join('\n'), `/days?date=${next.date}`)
+    })
+  }
+
   return { entries, start }
 }
 
@@ -199,10 +304,11 @@ export function planNotifications(records, notifySettings, now, { limit = LIMIT 
     all.push(...tripEntries(record, notify, prefix).entries)
   }
   const used = new Set()
-  return all
-    .filter(entry => entry.at > now)
-    .sort((a, b) => a.at - b.at || a.key.localeCompare(b.key))
-    .slice(0, limit)
+  const byTime = (a, b) => a.at - b.at || a.key.localeCompare(b.key)
+  const future = all.filter(entry => entry.at > now).sort(byTime)
+  const kept = [...future.filter(entry => !OPTIONAL_KINDS.has(entry.kind)), ...future.filter(entry => OPTIONAL_KINDS.has(entry.kind))].slice(0, limit)
+  return kept
+    .sort(byTime)
     .map(entry => {
       let id = notificationId(entry.key)
       while (used.has(id)) id = (id % 0x7ffffffe) + 1

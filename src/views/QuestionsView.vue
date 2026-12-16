@@ -10,7 +10,7 @@ import { dateLabel } from '../utils/format.js'
 
 const router = useRouter()
 const record = computed(() => currentTrip.value)
-const all = computed(() => questionList(record.value.doc, record.value.state))
+const all = computed(() => (record.value ? questionList(record.value.doc, record.value.state) : []))
 const open = computed(() => all.value.filter(question => question.open))
 const closed = computed(() => all.value.filter(question => !question.open))
 const about = question => [question.title, question.date ? dateLabel(question.date) : null].filter(Boolean).join(' · ')

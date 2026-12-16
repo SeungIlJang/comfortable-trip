@@ -8,4 +8,4 @@ export function whenLabel(at, fallbackTz = 'Asia/Seoul') {
   return `${dateLabel(date)} ${time}`
 }
 
-export const KIND_LABELS = { buy: '구매 기한', packing: '준비물·할 일', tasks: '날짜 있는 할 일', departure: '출발일 아침', daily: '여행 중 아침' }
+export const KIND_LABELS = { buy: '구매 기한', packing: '준비물·할 일', tasks: '날짜 있는 할 일', departure: '출발일 아침', daily: '여행 중 아침', bookings: '예약 시각', checkout: '체크아웃', undecided: '아직 안 정한 것', items: '일반 일정', evening: '전날 저녁 미리보기' }

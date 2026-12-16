@@ -9,7 +9,7 @@ import { questionList } from '../trip/questions.js'
 import { showToast } from '../store/toast.js'
 
 const props = defineProps({ refId: { type: String, required: true } })
-const questions = computed(() => questionList(currentTrip.value.doc, currentTrip.value.state).filter(question => question.ref === props.refId && (question.open || question.answer)))
+const questions = computed(() => !currentTrip.value ? [] : questionList(currentTrip.value.doc, currentTrip.value.state).filter(question => question.ref === props.refId && (question.open || question.answer)))
 const choices = question => question.options.map(name => ({ name, note: null }))
 const answer = (question, value) => setQuestionAnswer(currentTrip.value.id, question.key, value)
 

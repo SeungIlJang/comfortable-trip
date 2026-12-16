@@ -33,7 +33,7 @@ export async function requestPermission() {
 let channelReady = false
 async function ensureChannel() {
   if (channelReady || Capacitor.getPlatform() !== 'android') return
-  await LocalNotifications.createChannel({ id: CHANNEL, name: '여행 알림', description: '구매 기한, 준비물, 출발일, 여행 중 아침 알림', importance: 4, visibility: 1 })
+  await LocalNotifications.createChannel({ id: CHANNEL, name: '여행 알림', description: '구매 기한, 준비물, 출발일, 여행 중 일정(예약 시각, 체크아웃, 안 정한 것) 알림', importance: 4, visibility: 1 })
   channelReady = true
 }
 

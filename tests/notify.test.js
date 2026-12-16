@@ -13,7 +13,10 @@ const record = (doc, chosenOptions = {}, id = 't1') => ({ id, doc, state: { chos
 const kst = iso => Date.parse(`${iso}+09:00`)
 const local = (ms, tz = 'Asia/Seoul') => new Intl.DateTimeFormat('sv-SE', { timeZone: tz, dateStyle: 'short', timeStyle: 'short' }).format(ms)
 const brief = list => list.map(entry => `${entry.kind} ${local(entry.at)}`)
-const plan = (records, now, notify = {}) => planNotifications(records, notify, now)
+// 출발 전 알림을 보는 테스트는 여행 중 알림(예약·체크아웃·안 정한 것)을 끄고 본다
+const BEFORE_ONLY = { bookings: { on: false }, checkout: { on: false }, undecided: { on: false } }
+const plan = (records, now, notify = {}) => planNotifications(records, { ...BEFORE_ONLY, ...notify }, now)
+const planAll = (records, now, notify = {}) => planNotifications(records, notify, now)
 
 test('Jeju trip planned a week ahead: packing, departure and daily notifications at the right times', () => {
   const list = plan([record(jeju())], kst('2026-12-12T12:00'))
@@ -141,4 +144,72 @@ test('content changes are reflected: checking items updates the message, buying 
   assert.equal(packing.body.split('\n')[0], '준비물 12개가 남았어요: 운전면허증, 등산화 또는 트레킹화, 등산스틱 외 9개')
   const departure = plan([record(doc)], now).find(entry => entry.kind === 'departure')
   assert.equal(departure.title, '오늘 출발해요 · 운전면허증 챙기셨나요?')
+})
+
+const busan = () => readTripText(readFileSync(new URL('../samples/busan-test-2026-12-16.trip.json', import.meta.url), 'utf8')).doc
+const during = list => list.filter(entry => ['bookings', 'checkout', 'undecided', 'items', 'evening'].includes(entry.kind))
+
+test('during the trip: bookings before they start, checkout, and undecided places', () => {
+  const now = kst('2026-12-10T00:00')
+  const list = during(planAll([record(busan())], now))
+  assert.deepEqual(brief(list), [
+    'bookings 2026-12-16 13:00', // KTX 14:00, 열차는 60분 전
+    'undecided 2026-12-16 16:40', // 저녁 식당 18:40, 아직 안 정함: 2시간 전
+    'bookings 2026-12-16 18:10', // 식당은 30분 전
+    'checkout 2026-12-17 10:00', // 체크아웃 11:00의 60분 전
+    'bookings 2026-12-17 15:00' // 귀경 KTX 16:00
+  ])
+  const [ktx, dinnerUndecided, dinner, checkout] = list
+  assert.equal(ktx.title, '14:00 서울역 → 부산역 KTX · 1시간 전')
+  assert.equal(ktx.body, '아직 샀다고 표시하지 않았어요\n타는 곳: 서울역')
+  assert.equal(ktx.route, '/buy/b1')
+  assert.match(dinnerUndecided.body, /후보: 해운대 암소갈비, 해운대 돼지국밥/)
+  assert.match(dinner.body, /^아직 어디로 할지 안 정했어요/)
+  assert.equal(checkout.title, '11:00 체크아웃')
+  assert.equal(checkout.body, '해운대 바다뷰 호텔\n짐을 챙겨 주세요')
+
+  // A안을 고르면 A안에서만 쓰는 해변열차도 알린다
+  const a = during(planAll([record(busan(), { '2026-12-17': 'a' })], now))
+  assert.ok(a.some(entry => entry.key.endsWith('booking|b4') && local(entry.at) === '2026-12-17 09:00'))
+  const b = during(planAll([record(busan(), { '2026-12-17': 'b' })], now))
+  assert.ok(!b.some(entry => entry.key.endsWith('booking|b4')))
+})
+
+test('during the trip: buying, confirmation and deciding change the messages', () => {
+  const doc = busan()
+  const ktx = doc.bookings.find(entry => entry.id === 'b1')
+  ktx.purchase.status = 'done'
+  ktx.confirmation = 'A12'
+  const dinner = doc.bookings.find(entry => entry.id === 'b3')
+  dinner.provider = '해운대 돼지국밥'
+  dinner.decided = true
+  const list = during(planAll([record(doc)], kst('2026-12-10T00:00')))
+  assert.equal(list.find(entry => entry.key.endsWith('booking|b1')).body, '타는 곳: 서울역\n예약번호 A12')
+  assert.ok(!list.some(entry => entry.kind === 'undecided'))
+  assert.match(list.find(entry => entry.key.endsWith('booking|b3')).body, /^아직 예약했다고 표시하지 않았어요/)
+})
+
+test('optional trip notifications: every item and the evening preview, off by default and dropped first at the cap', () => {
+  const now = kst('2026-12-10T00:00')
+  assert.ok(!planAll([record(busan())], now).some(entry => entry.kind === 'items' || entry.kind === 'evening'))
+  const on = planAll([record(busan())], now, { items: { on: true, leadMinutes: 10 }, evening: { on: true } })
+  const evening = on.filter(entry => entry.kind === 'evening')
+  assert.deepEqual(brief(evening), ['evening 2026-12-16 21:00'])
+  assert.match(evening[0].body, /계획을 골라 주세요/)
+  const items = on.filter(entry => entry.kind === 'items')
+  // 예약이 연결된 일정과 고르지 않은 안의 일정은 빼고, 10분 전
+  assert.ok(items.length > 0 && items.every(entry => !/d2-[ab]/.test(entry.key)))
+  assert.ok(items.some(entry => entry.key.endsWith('item|d1-3') && local(entry.at) === '2026-12-16 16:40'))
+  // 개수 제한: 넘치면 일반 일정이 먼저 빠진다
+  // (기본 알림 14개 + 일반 일정 10개를 14개로 자르면 기본 알림이 모두 남는다)
+  const capped = planNotifications([record(busan())], { items: { on: true } }, now, { limit: 14 })
+  assert.equal(capped.length, 14)
+  assert.ok(capped.some(entry => entry.key.endsWith('booking|b5')))
+  assert.ok(!capped.some(entry => entry.kind === 'items'))
+  assert.ok(capped.every((entry, index) => index === 0 || capped[index - 1].at <= entry.at))
+  // 설정 값 검사
+  const merged = mergeNotify({ bookings: { flightMinutes: 240, moveMinutes: 999 }, evening: { time: '22:30' } })
+  assert.equal(merged.bookings.flightMinutes, 240)
+  assert.equal(merged.bookings.moveMinutes, 60)
+  assert.equal(merged.evening.time, '22:30')
 })

@@ -34,6 +34,7 @@ function turnOff() {
 
 const clampDays = value => Math.min(30, Math.max(0, Number.parseInt(value, 10) || 0))
 const clampLead = value => Math.min(240, Math.max(0, Number.parseInt(value, 10) || 0))
+const clampLong = value => Math.min(480, Math.max(0, Number.parseInt(value, 10) || 0))
 </script>
 
 <template>
@@ -104,6 +105,69 @@ const clampLead = value => Math.min(240, Math.max(0, Number.parseInt(value, 10) 
         <span>분 전</span>
       </div>
       <p class="small muted">그날 첫 일정을 알려요. A안·B안을 아직 안 골랐으면 고르라고 알려요. 시각은 그곳의 현지 시각이에요.</p>
+    </fieldset>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title"><Icon name="route" />여행 중 알림</h2>
+    <p class="small muted">계획대로 움직일 수 있게 놓치면 안 되는 것만 알려요. 시각은 그곳의 현지 시각 기준이에요.</p>
+
+    <fieldset class="notify-group">
+      <legend><label class="check-line"><input v-model="notifySettings.bookings.on" type="checkbox">예약 시각 (항공·열차·식당 등)</label></legend>
+      <div class="slot" :class="{ off: !notifySettings.bookings.on }">
+        <span>항공</span>
+        <input class="input mini" type="number" min="0" max="480" step="10" :value="notifySettings.bookings.flightMinutes" aria-label="항공 몇 분 전" @change="notifySettings.bookings.flightMinutes = clampLong($event.target.value)">
+        <span>분 전</span>
+      </div>
+      <div class="slot" :class="{ off: !notifySettings.bookings.on }">
+        <span>열차·버스·배</span>
+        <input class="input mini" type="number" min="0" max="480" step="10" :value="notifySettings.bookings.moveMinutes" aria-label="열차·버스·배 몇 분 전" @change="notifySettings.bookings.moveMinutes = clampLong($event.target.value)">
+        <span>분 전</span>
+      </div>
+      <div class="slot" :class="{ off: !notifySettings.bookings.on }">
+        <span>식당·체험·입장권</span>
+        <input class="input mini" type="number" min="0" max="480" step="10" :value="notifySettings.bookings.otherMinutes" aria-label="식당·체험·입장권 몇 분 전" @change="notifySettings.bookings.otherMinutes = clampLong($event.target.value)">
+        <span>분 전</span>
+      </div>
+      <p class="small muted">타는 곳과 예약번호를 함께 알려요. 아직 안 샀으면 맨 앞에 적어요. 고르지 않은 안의 예약은 알리지 않아요.</p>
+    </fieldset>
+
+    <fieldset class="notify-group">
+      <legend><label class="check-line"><input v-model="notifySettings.checkout.on" type="checkbox">숙소 체크아웃</label></legend>
+      <div class="slot" :class="{ off: !notifySettings.checkout.on }">
+        <span>체크아웃</span>
+        <input class="input mini" type="number" min="0" max="240" step="10" :value="notifySettings.checkout.leadMinutes" aria-label="체크아웃 몇 분 전" @change="notifySettings.checkout.leadMinutes = clampLead($event.target.value)">
+        <span>분 전</span>
+      </div>
+    </fieldset>
+
+    <fieldset class="notify-group">
+      <legend><label class="check-line"><input v-model="notifySettings.undecided.on" type="checkbox">아직 안 정한 식당·일정</label></legend>
+      <div class="slot" :class="{ off: !notifySettings.undecided.on }">
+        <span>그 일정</span>
+        <input class="input mini" type="number" min="0" max="240" step="10" :value="notifySettings.undecided.leadMinutes" aria-label="몇 분 전" @change="notifySettings.undecided.leadMinutes = clampLead($event.target.value)">
+        <span>분 전</span>
+      </div>
+      <p class="small muted">후보 중에서 아직 고르지 않았으면 알려요. 정하면 오지 않아요.</p>
+    </fieldset>
+
+    <fieldset class="notify-group">
+      <legend><label class="check-line"><input v-model="notifySettings.items.on" type="checkbox">모든 일정 (예약 없는 일정도)</label></legend>
+      <div class="slot" :class="{ off: !notifySettings.items.on }">
+        <span>일정</span>
+        <input class="input mini" type="number" min="0" max="240" step="5" :value="notifySettings.items.leadMinutes" aria-label="일정 몇 분 전" @change="notifySettings.items.leadMinutes = clampLead($event.target.value)">
+        <span>분 전</span>
+      </div>
+      <p class="small muted">일정이 많으면 알림도 많아져요. 처음에는 꺼져 있어요.</p>
+    </fieldset>
+
+    <fieldset class="notify-group">
+      <legend><label class="check-line"><input v-model="notifySettings.evening.on" type="checkbox">전날 저녁 미리보기</label></legend>
+      <div class="slot" :class="{ off: !notifySettings.evening.on }">
+        <span>여행 중 매일</span>
+        <input v-model="notifySettings.evening.time" class="input mini" type="time" required aria-label="전날 저녁 알림 시각">
+      </div>
+      <p class="small muted">내일 첫 일정과, 내일 A안·B안을 아직 안 골랐으면 알려요. 처음에는 꺼져 있어요.</p>
     </fieldset>
   </section>
 
