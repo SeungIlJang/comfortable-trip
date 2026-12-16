@@ -1,0 +1,7 @@
+node_modules/
+dist/
+fonts-src/
+*.log
+.DS_Store
+dist-app/
+build-android.log

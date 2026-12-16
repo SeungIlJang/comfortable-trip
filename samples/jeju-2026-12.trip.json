@@ -1,0 +1,1008 @@
+{
+  "format": "modu-trip",
+  "version": 1,
+  "trip": {
+    "title": "제주도 2박 3일 여행",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-21",
+    "homeTimezone": "Asia/Seoul",
+    "travelers": null,
+    "destinations": [
+      {
+        "id": "jeju",
+        "name": "제주",
+        "country": "대한민국",
+        "timezone": "Asia/Seoul",
+        "startDate": "2026-12-19",
+        "endDate": "2026-12-21"
+      }
+    ]
+  },
+  "bookings": [
+    {
+      "provider": null,
+      "decided": true,
+      "candidates": [],
+      "price": null,
+      "confirmation": null,
+      "notes": null,
+      "id": "b1",
+      "type": "flight",
+      "title": "서울 → 제주",
+      "start": {
+        "place": "서울",
+        "date": "2026-12-19",
+        "time": "12:10",
+        "timezone": "Asia/Seoul"
+      },
+      "end": {
+        "place": "제주공항",
+        "date": "2026-12-19",
+        "time": "13:30",
+        "timezone": "Asia/Seoul"
+      },
+      "purchase": {
+        "status": "unknown",
+        "deadline": null,
+        "where": null,
+        "url": null
+      },
+      "source": "12:10 서울 출발"
+    },
+    {
+      "provider": null,
+      "decided": true,
+      "candidates": [],
+      "price": null,
+      "confirmation": null,
+      "notes": null,
+      "id": "b2",
+      "type": "flight",
+      "title": "제주 → 서울",
+      "start": {
+        "place": "제주공항",
+        "date": "2026-12-21",
+        "time": "19:40",
+        "timezone": "Asia/Seoul"
+      },
+      "end": {
+        "place": "서울",
+        "date": "2026-12-21",
+        "time": "21:00",
+        "timezone": "Asia/Seoul"
+      },
+      "purchase": {
+        "status": "unknown",
+        "deadline": null,
+        "where": null,
+        "url": null
+      },
+      "source": "19:40 제주 출발"
+    },
+    {
+      "provider": null,
+      "decided": true,
+      "candidates": [],
+      "price": null,
+      "confirmation": null,
+      "notes": "인수·반납 시간 확인. 반납 전 주유(17:30).",
+      "id": "b3",
+      "type": "car",
+      "title": "렌터카",
+      "start": {
+        "place": "제주공항",
+        "date": "2026-12-19",
+        "time": "14:00",
+        "timezone": "Asia/Seoul"
+      },
+      "end": {
+        "place": "제주공항 근처",
+        "date": "2026-12-21",
+        "time": "18:00",
+        "timezone": "Asia/Seoul"
+      },
+      "purchase": {
+        "status": "todo",
+        "deadline": null,
+        "where": null,
+        "url": null
+      },
+      "source": "렌터카 예약 및 인수·반납 시간 확인"
+    },
+    {
+      "provider": null,
+      "decided": false,
+      "candidates": [
+        {
+          "name": "성산 스테이",
+          "note": null
+        },
+        {
+          "name": "오션 1204 펜션",
+          "note": null
+        }
+      ],
+      "price": null,
+      "confirmation": null,
+      "notes": "체크아웃은 2일차 A안 08:30, B안 07:00.",
+      "id": "b4",
+      "type": "lodging",
+      "title": "1일차 숙소",
+      "start": {
+        "place": null,
+        "date": "2026-12-19",
+        "time": "15:00",
+        "timezone": "Asia/Seoul"
+      },
+      "end": {
+        "place": null,
+        "date": "2026-12-20",
+        "time": null,
+        "timezone": "Asia/Seoul"
+      },
+      "purchase": {
+        "status": "todo",
+        "deadline": null,
+        "where": null,
+        "url": null
+      },
+      "source": "15:00~15:30 숙소 입실"
+    },
+    {
+      "provider": null,
+      "decided": false,
+      "candidates": [
+        {
+          "name": "더파스텔",
+          "note": null
+        },
+        {
+          "name": "호텔화인제주",
+          "note": null
+        }
+      ],
+      "price": null,
+      "confirmation": null,
+      "notes": null,
+      "id": "b5",
+      "type": "lodging",
+      "title": "2일차 숙소",
+      "start": {
+        "place": null,
+        "date": "2026-12-20",
+        "time": "20:30",
+        "timezone": "Asia/Seoul"
+      },
+      "end": {
+        "place": null,
+        "date": "2026-12-21",
+        "time": "09:00",
+        "timezone": "Asia/Seoul"
+      },
+      "purchase": {
+        "status": "todo",
+        "deadline": null,
+        "where": null,
+        "url": null
+      },
+      "source": "20:30 숙소 입실"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-19",
+      "title": "제주 도착 & 성산",
+      "destinationId": "jeju",
+      "options": [],
+      "items": [
+        {
+          "id": "d1-1",
+          "time": "12:10",
+          "endTime": null,
+          "title": "서울 출발",
+          "place": "서울",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b1",
+          "guideId": null,
+          "source": "12:10 서울 출발"
+        },
+        {
+          "id": "d1-2",
+          "time": "13:30",
+          "endTime": null,
+          "title": "제주공항 도착",
+          "place": "제주공항",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b1",
+          "guideId": null,
+          "source": "13:30 제주공항 도착"
+        },
+        {
+          "id": "d1-3",
+          "time": "14:00",
+          "endTime": null,
+          "title": "렌터카 인수 및 이동",
+          "place": "제주공항",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b3",
+          "guideId": null,
+          "source": "14:00 렌터카 인수 및 이동"
+        },
+        {
+          "id": "d1-4",
+          "time": "15:00",
+          "endTime": "15:30",
+          "title": "숙소 입실",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b4",
+          "guideId": null,
+          "source": "15:00~15:30 숙소 입실"
+        },
+        {
+          "id": "d1-5",
+          "time": "16:00",
+          "endTime": "17:20",
+          "title": "올레 3코스 부분 산책",
+          "place": "올레 3코스",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "16:00~17:20 올레 3코스 부분 산책"
+        },
+        {
+          "id": "d1-6",
+          "time": "17:30",
+          "endTime": null,
+          "title": "해안가 일몰 감상",
+          "place": "해안가",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "17:30 해안가 일몰 감상"
+        },
+        {
+          "id": "d1-7",
+          "time": "18:00",
+          "endTime": null,
+          "title": "저녁 식사",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [
+            {
+              "name": "막내해녀",
+              "note": null
+            },
+            {
+              "name": "좀녀와농부",
+              "note": null
+            }
+          ],
+          "bookingId": null,
+          "guideId": null,
+          "source": "18:00 저녁 식사"
+        },
+        {
+          "id": "d1-8",
+          "time": "20:00",
+          "endTime": null,
+          "title": "숙소 복귀 및 휴식",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b4",
+          "guideId": null,
+          "source": "20:00 숙소 복귀 및 휴식"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "트레킹 & 탄산온천",
+      "destinationId": "jeju",
+      "options": [
+        {
+          "id": "a",
+          "title": "A안. 올레 9코스",
+          "condition": "날씨와 한라산 탐방 통제 여부에 따라 결정"
+        },
+        {
+          "id": "b",
+          "title": "B안. 한라산 영실코스(윗세오름)",
+          "condition": "날씨와 한라산 탐방 통제 여부에 따라 결정"
+        }
+      ],
+      "items": [
+        {
+          "id": "d2-a1",
+          "time": "07:30",
+          "endTime": null,
+          "title": "기상 및 아침 식사",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "07:30 기상 및 아침 식사"
+        },
+        {
+          "id": "d2-a2",
+          "time": "08:30",
+          "endTime": null,
+          "title": "체크아웃 및 이동",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": "b4",
+          "guideId": null,
+          "source": "08:30 체크아웃 및 이동"
+        },
+        {
+          "id": "d2-a3",
+          "time": "10:00",
+          "endTime": null,
+          "title": "대평포구 도착",
+          "place": "대평포구",
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "10:00 대평포구 도착"
+        },
+        {
+          "id": "d2-a4",
+          "time": "10:00",
+          "endTime": "14:00",
+          "title": "올레 9코스 트레킹",
+          "place": "올레 9코스",
+          "address": null,
+          "detail": "11.8km",
+          "option": "a",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "10:00~14:00 올레 9코스 트레킹(11.8km)"
+        },
+        {
+          "id": "d2-a5",
+          "time": "14:00",
+          "endTime": "15:00",
+          "title": "점심 식사 및 차량 회수",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "14:00~15:00 점심 식사 및 차량 회수"
+        },
+        {
+          "id": "d2-a6",
+          "time": "15:30",
+          "endTime": "16:30",
+          "title": "산방산 구경 및 사진 촬영",
+          "place": "산방산",
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "15:30~16:30 산방산 구경 및 사진 촬영"
+        },
+        {
+          "id": "d2-a7",
+          "time": "16:30",
+          "endTime": "18:30",
+          "title": "산방산 탄산온천",
+          "place": "산방산 탄산온천",
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "16:30~18:30 산방산 탄산온천"
+        },
+        {
+          "id": "d2-a8",
+          "time": "19:00",
+          "endTime": null,
+          "title": "저녁 식사",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "19:00 저녁 식사"
+        },
+        {
+          "id": "d2-a9",
+          "time": "20:30",
+          "endTime": null,
+          "title": "숙소 입실",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "a",
+          "candidates": [],
+          "bookingId": "b5",
+          "guideId": null,
+          "source": "20:30 숙소 입실"
+        },
+        {
+          "id": "d2-b1",
+          "time": "06:30",
+          "endTime": null,
+          "title": "기상 및 아침 식사",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "06:30 기상 및 아침 식사"
+        },
+        {
+          "id": "d2-b2",
+          "time": "07:00",
+          "endTime": null,
+          "title": "체크아웃 및 이동",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": "b4",
+          "guideId": null,
+          "source": "07:00 체크아웃 및 이동"
+        },
+        {
+          "id": "d2-b3",
+          "time": "08:40",
+          "endTime": null,
+          "title": "영실 주차장 도착",
+          "place": "영실 주차장",
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "08:40 영실 주차장 도착"
+        },
+        {
+          "id": "d2-b4",
+          "time": "09:00",
+          "endTime": "11:00",
+          "title": "영실 → 윗세오름",
+          "place": "한라산 영실코스",
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "09:00~11:00 영실 → 윗세오름"
+        },
+        {
+          "id": "d2-b5",
+          "time": "11:00",
+          "endTime": "11:30",
+          "title": "간식 및 설경 사진 촬영",
+          "place": "윗세오름",
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "11:00~11:30 간식 및 설경 사진 촬영"
+        },
+        {
+          "id": "d2-b6",
+          "time": "11:30",
+          "endTime": "13:30",
+          "title": "하산",
+          "place": "한라산 영실코스",
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "11:30~13:30 하산"
+        },
+        {
+          "id": "d2-b7",
+          "time": "14:00",
+          "endTime": null,
+          "title": "점심 식사",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "14:00 점심 식사"
+        },
+        {
+          "id": "d2-b8",
+          "time": "15:30",
+          "endTime": "16:30",
+          "title": "산방산 구경 및 사진 촬영",
+          "place": "산방산",
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "15:30~16:30 산방산 구경 및 사진 촬영"
+        },
+        {
+          "id": "d2-b9",
+          "time": "16:30",
+          "endTime": "18:30",
+          "title": "산방산 탄산온천",
+          "place": "산방산 탄산온천",
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "16:30~18:30 산방산 탄산온천"
+        },
+        {
+          "id": "d2-b10",
+          "time": "19:00",
+          "endTime": null,
+          "title": "저녁 식사",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "19:00 저녁 식사"
+        },
+        {
+          "id": "d2-b11",
+          "time": "20:30",
+          "endTime": null,
+          "title": "숙소 입실",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": "b",
+          "candidates": [],
+          "bookingId": "b5",
+          "guideId": null,
+          "source": "20:30 숙소 입실"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "산책 & 카페 & 귀가",
+      "destinationId": "jeju",
+      "options": [],
+      "items": [
+        {
+          "id": "d3-1",
+          "time": "08:00",
+          "endTime": null,
+          "title": "기상 및 아침 식사",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "08:00 기상 및 아침 식사"
+        },
+        {
+          "id": "d3-2",
+          "time": "09:00",
+          "endTime": null,
+          "title": "체크아웃",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b5",
+          "guideId": null,
+          "source": "09:00 체크아웃"
+        },
+        {
+          "id": "d3-3",
+          "time": "09:30",
+          "endTime": "11:00",
+          "title": "동백꽃 구경 및 사진 촬영",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [
+            {
+              "name": "마노르블랑",
+              "note": null
+            },
+            {
+              "name": "카멜리아힐",
+              "note": null
+            },
+            {
+              "name": "제주동백수목원",
+              "note": "동선상 추천"
+            }
+          ],
+          "bookingId": null,
+          "guideId": null,
+          "source": "09:30~11:00 동백꽃 구경 및 사진 촬영"
+        },
+        {
+          "id": "d3-4",
+          "time": "11:00",
+          "endTime": "12:00",
+          "title": "카페에서 커피",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "11:00~12:00 카페에서 커피"
+        },
+        {
+          "id": "d3-5",
+          "time": "12:00",
+          "endTime": "13:00",
+          "title": "구좌읍 이동",
+          "place": "구좌읍",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "12:00~13:00 구좌읍 이동"
+        },
+        {
+          "id": "d3-6",
+          "time": "13:00",
+          "endTime": "14:00",
+          "title": "으뜨미 우럭정식",
+          "place": "으뜨미 식당",
+          "address": "제주시 구좌읍 중산간동로 2287",
+          "detail": "영업시간 09:30~15:00(월요일 기준). 우럭정식은 2인 이상.",
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "13:00~14:00 으뜨미 우럭정식"
+        },
+        {
+          "id": "d3-7",
+          "time": "14:15",
+          "endTime": "15:45",
+          "title": "비자림 산책",
+          "place": "비자림",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "14:15~15:45 비자림 산책"
+        },
+        {
+          "id": "d3-8",
+          "time": "16:00",
+          "endTime": null,
+          "title": "제주공항 방향 출발",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "16:00 제주공항 방향 출발"
+        },
+        {
+          "id": "d3-9",
+          "time": "17:30",
+          "endTime": null,
+          "title": "주유 및 렌터카 반납 준비",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b3",
+          "guideId": null,
+          "source": "17:30 주유 및 렌터카 반납 준비"
+        },
+        {
+          "id": "d3-10",
+          "time": "18:00",
+          "endTime": null,
+          "title": "렌터카 반납",
+          "place": null,
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b3",
+          "guideId": null,
+          "source": "18:00 렌터카 반납"
+        },
+        {
+          "id": "d3-11",
+          "time": "18:30",
+          "endTime": null,
+          "title": "제주공항 도착",
+          "place": "제주공항",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "18:30 제주공항 도착"
+        },
+        {
+          "id": "d3-12",
+          "time": "19:40",
+          "endTime": null,
+          "title": "제주 출발",
+          "place": "제주공항",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b2",
+          "guideId": null,
+          "source": "19:40 제주 출발"
+        },
+        {
+          "id": "d3-13",
+          "time": "21:00",
+          "endTime": null,
+          "title": "서울 도착",
+          "place": "서울",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": "b2",
+          "guideId": null,
+          "source": "21:00 서울 도착"
+        },
+        {
+          "id": "d3-14",
+          "time": "22:00",
+          "endTime": null,
+          "title": "집 도착",
+          "place": "집",
+          "address": null,
+          "detail": null,
+          "option": null,
+          "candidates": [],
+          "bookingId": null,
+          "guideId": null,
+          "source": "22:00 집 도착"
+        }
+      ]
+    }
+  ],
+  "guides": [],
+  "checklist": [
+    {
+      "id": "c1",
+      "group": "출발 전 할 일",
+      "title": "1일차 숙소 결정",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c2",
+      "group": "출발 전 할 일",
+      "title": "2일차 숙소 결정",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c3",
+      "group": "출발 전 할 일",
+      "title": "첫날 저녁 식당 결정",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c4",
+      "group": "출발 전 할 일",
+      "title": "한라산 적설량 및 탐방 가능 여부 확인",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c5",
+      "group": "출발 전 할 일",
+      "title": "올레 9코스 또는 영실코스 결정",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c6",
+      "group": "출발 전 할 일",
+      "title": "탄산온천 이용 준비물 확인",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c7",
+      "group": "출발 전 할 일",
+      "title": "으뜨미 식당 정상영업 확인",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c8",
+      "group": "준비물",
+      "title": "신분증",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c9",
+      "group": "준비물",
+      "title": "운전면허증",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c10",
+      "group": "준비물",
+      "title": "등산화 또는 트레킹화",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c11",
+      "group": "준비물",
+      "title": "아이젠",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c12",
+      "group": "준비물",
+      "title": "등산스틱",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c13",
+      "group": "준비물",
+      "title": "방한 장갑",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c14",
+      "group": "준비물",
+      "title": "방한 모자 및 넥워머",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c15",
+      "group": "준비물",
+      "title": "바람막이 및 패딩",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c16",
+      "group": "준비물",
+      "title": "여벌 양말 및 옷",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c17",
+      "group": "준비물",
+      "title": "보온병",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c18",
+      "group": "준비물",
+      "title": "등산용 간식",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c19",
+      "group": "준비물",
+      "title": "수영복 (온천 야외시설 이용 시)",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c20",
+      "group": "준비물",
+      "title": "보조배터리 및 충전기",
+      "due": null,
+      "done": false
+    },
+    {
+      "id": "c21",
+      "group": "준비물",
+      "title": "개인 세면도구",
+      "due": null,
+      "done": false
+    }
+  ],
+  "notes": [
+    {
+      "title": "일정 시간",
+      "text": "항공편 외 세부 일정은 예상 시간이며 날씨와 교통 상황에 따라 바뀔 수 있다."
+    }
+  ],
+  "review": [
+    {
+      "ref": "b1",
+      "question": "항공권은 이미 샀나요? 항공사와 출발 공항(김포 등)이 계획에 없습니다."
+    },
+    {
+      "ref": "b2",
+      "question": "돌아오는 항공권은 이미 샀나요? 항공사와 도착 공항이 계획에 없습니다."
+    },
+    {
+      "ref": "trip",
+      "question": "여행 인원이 계획에 없습니다."
+    }
+  ]
+}

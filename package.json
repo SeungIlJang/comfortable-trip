@@ -1,0 +1,47 @@
+{
+  "name": "modu-trip",
+  "version": "0.1.0",
+  "private": true,
+  "homepage": "https://seungiljang.github.io/comfortable-trip/",
+  "liveUpdate": {
+    "nativeApi": 1
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test",
+    "prompts": "node scripts/sync-prompts.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "fonts": "python scripts/subset-fonts.py",
+    "app-assets": "node scripts/build-app-assets.mjs && capacitor-assets generate --iconBackgroundColor \"#1D3B6E\" --iconBackgroundColorDark \"#1D3B6E\" --splashBackgroundColor \"#F7F4EC\" --splashBackgroundColorDark \"#12161C\" && node scripts/pwa-manifest.mjs",
+    "ota:publish": "node scripts/ota-publish.mjs",
+    "licenses": "node scripts/copy-licenses.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/app-launcher": "^8.0.1",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.3",
+    "@capgo/capacitor-updater": "^8.54.4",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "@tabler/icons": "^3.31.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.8"
+  }
+}

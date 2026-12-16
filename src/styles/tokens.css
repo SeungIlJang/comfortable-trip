@@ -1,0 +1,106 @@
+/* 디자인 토큰: 색, 글자 크기, 간격, 모서리를 모두 여기서 관리한다. 화면 CSS는 이 변수만 쓴다.
+   대비 기준(tests/contrast.test.js가 확인): 본문 글자 7:1 이상, 보조 글자·상태 색 4.5:1 이상, 경계선 3:1 이상.
+   A안 "여행 수첩"이 기본이고, 현장에서 보는 화면(지금 할 일, 따라 하기)은 B안 "표지판" 색(--sign-*)을 쓴다. */
+
+:root {
+  color-scheme: light;
+  --bg: #F7F4EC;
+  --surface: #FFFFFF;
+  --surface-2: #EFEADF;
+  --ink: #1C2026;
+  --muted: #4A505A;
+  --line: #DDD6C8;
+  --line-strong: #857D6B;
+  --accent: #1D3B6E;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E2E8F2;
+  --todo: #963A0B;
+  --todo-soft: #FBEADF;
+  --done: #1E6B3A;
+  --done-soft: #E1F0E5;
+  --danger: #A61B1B;
+  --danger-soft: #FBE3E1;
+  --sign: #FFD400;
+  --sign-ink: #111111;
+  --focus: #1D3B6E;
+  --shadow: 0 1px 2px #2a24180f, 0 6px 18px #2a24180d;
+  --scrim: #1c20268c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12161C;
+  --surface: #1B2129;
+  --surface-2: #252C36;
+  --ink: #F2EFE8;
+  --muted: #C0C5CE;
+  --line: #343C48;
+  --line-strong: #7A8597;
+  --accent: #A9C2EE;
+  --accent-ink: #0E1A2E;
+  --accent-soft: #22324D;
+  --todo: #F5A877;
+  --todo-soft: #3D2618;
+  --done: #86D9A1;
+  --done-soft: #1C3426;
+  --danger: #FF9C92;
+  --danger-soft: #42201E;
+  --sign: #FFD400;
+  --sign-ink: #111111;
+  --focus: #A9C2EE;
+  --shadow: 0 1px 2px #0006;
+  --scrim: #000000a6;
+}
+
+/* 글자 크기: 보통 / 크게 / 아주 크게 */
+:root {
+  --font-body: 18px;
+  --font-small: 16px;
+  --font-label: 14px;
+  --font-title: 24px;
+  --font-heading: 20px;
+  --font-display: 40px;
+  --font-step: 26px;
+  --line-height: 1.55;
+}
+:root[data-size="large"] {
+  --font-body: 20px;
+  --font-small: 18px;
+  --font-label: 16px;
+  --font-title: 27px;
+  --font-heading: 22px;
+  --font-display: 44px;
+  --font-step: 30px;
+}
+:root[data-size="xlarge"] {
+  --font-body: 22px;
+  --font-small: 20px;
+  --font-label: 18px;
+  --font-title: 30px;
+  --font-heading: 25px;
+  --font-display: 48px;
+  --font-step: 34px;
+}
+
+/* 간격, 크기, 모서리 */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --touch: 48px;
+  --touch-large: 56px;
+  --radius: 14px;
+  --radius-small: 10px;
+  --radius-pill: 999px;
+  --border: 1px;
+  --border-strong: 2px;
+  --page-max: 560px;
+  --tabbar-height: 64px;
+  --icon: 22px;
+  --icon-large: 28px;
+  --font-family: 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+}

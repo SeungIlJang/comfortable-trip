@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" width="132" height="132">
+  <!-- 모두의 편안한여행 빈 상태 그림: 펼친 여행 수첩과 비행 경로. 이 프로젝트에서 직접 그림. -->
+  <rect x="18" y="30" width="48" height="74" rx="6" fill="#FFFDF7" stroke="#857D6B" stroke-width="3"/>
+  <rect x="66" y="30" width="48" height="74" rx="6" fill="#FFFDF7" stroke="#857D6B" stroke-width="3"/>
+  <line x1="66" y1="34" x2="66" y2="100" stroke="#857D6B" stroke-width="3"/>
+  <line x1="28" y1="48" x2="56" y2="48" stroke="#C9C0AE" stroke-width="3" stroke-linecap="round"/>
+  <line x1="28" y1="60" x2="52" y2="60" stroke="#C9C0AE" stroke-width="3" stroke-linecap="round"/>
+  <line x1="28" y1="72" x2="56" y2="72" stroke="#C9C0AE" stroke-width="3" stroke-linecap="round"/>
+  <path d="M28 86 l5 5 l9 -10" fill="none" stroke="#1E6B3A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76 88 C 84 70, 96 76, 104 52" fill="none" stroke="#1D3B6E" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <circle cx="76" cy="88" r="4.5" fill="#1D3B6E"/>
+  <path d="M100 44 l10 2 l-3 4 l5 6 l-4 1 l-5 -5 l-4 3 z" fill="#FFD400" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+</svg>
