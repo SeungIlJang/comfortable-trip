@@ -8,7 +8,7 @@ import { validateTrip } from '../src/import/validate.js'
 import {
   phaseOf, daysUntilStart, ddayLabel, itemTimezone, itemSpan, activeItems, chosenOption, needsChoice, todayOf, tripBounds
 } from '../src/trip/timeline.js'
-import { buyList, totals, buyState } from '../src/trip/buy.js'
+import { buyList, totals, buyState, nextToBuy } from '../src/trip/buy.js'
 import { groupedChecklist, packingLeft, packingMessage, prepDue, isEssential } from '../src/trip/checklist.js'
 import { undecidedList } from '../src/trip/decide.js'
 import { homeSummary } from '../src/trip/home.js'
@@ -96,6 +96,18 @@ test('buy list: unbought first by deadline, with overdue and near deadlines mark
   assert.deepEqual(bought.map(row => row.booking.id), ['b1'])
   assert.equal(buyState({ purchase: { status: 'todo', deadline: '2027-03-01' } }, '2027-03-01').key, 'today')
   assert.equal(buyState({ purchase: { status: 'todo', deadline: '2027-03-10' } }, '2027-03-01').key, 'later')
+})
+
+test('after buying one, the next thing to buy follows the buy list order', () => {
+  const doc = paris(d => {
+    d.bookings.push({ ...clone(d.bookings[1]), id: 'b3', title: '박물관 입장권', type: 'ticket', decided: true, candidates: [], guideId: null, purchase: { status: 'todo', deadline: '2027-02-20', where: null, url: null } })
+  })
+  const at = kst('2027-02-27', '12:00')
+  // 방금 산 것이 아직 목록에 있어도(저장 전) 자기 자신은 건너뛴다
+  assert.deepEqual([nextToBuy(doc, at, 'b3').next.booking.id, nextToBuy(doc, at, 'b3').leftCount], ['b2', 1])
+  assert.equal(nextToBuy(doc, at, 'b2').next.booking.id, 'b3')
+  const allBought = paris(d => { for (const booking of d.bookings) booking.purchase.status = 'done' })
+  assert.deepEqual(nextToBuy(allBought, at, 'b1'), { next: null, leftCount: 0 })
 })
 
 test('totals per currency multiply per-person prices and keep ranges', () => {

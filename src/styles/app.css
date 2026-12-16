@@ -76,6 +76,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   gap: var(--space-2);
   text-align: center;
   text-decoration: none;
+  line-height: 1.3;
   cursor: pointer;
 }
 .btn:active { transform: translateY(1px); }
@@ -84,6 +85,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .btn.danger { border-color: var(--danger); color: var(--danger); }
 .btn.block { width: 100%; }
 .btn.large { min-height: var(--touch-large); font-size: var(--font-body); }
+/* 나란히 놓는 버튼: 같은 너비로 나누고 글자는 한 줄로 둔다. 한 줄에 안 들어가면(좁은 화면, 큰 글자) 아래로 내려 각자 꽉 채운다 */
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.btn-row > .btn { flex: 1 1 0; min-width: max-content; white-space: nowrap; overflow-wrap: normal; }
 .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
 .icon-button {
   min-width: var(--touch);
@@ -368,6 +372,10 @@ details.fold > .fold-body { padding: 0 var(--space-4) var(--space-4); display: f
 .done-head { display: flex; align-items: center; gap: var(--space-2); color: var(--muted); font-weight: 700; font-size: var(--font-label); padding-top: var(--space-2); }
 
 /* 살 것 줄의 "샀어요" 버튼 */
+/* "샀어요" 뒤 다음 할 일 */
+.next-step { display: flex; flex-direction: column; gap: var(--space-2); }
+.next-step h3 { margin: 0; font-weight: 700; }
+.tap-row.next-row { border: var(--border-strong) solid var(--accent); border-radius: var(--radius-small); padding-left: var(--space-3); padding-right: var(--space-3); }
 .btn.compact { min-height: var(--touch); padding: var(--space-1) var(--space-3); font-size: var(--font-small); white-space: nowrap; }
 .buy-done .title { color: var(--muted); }
 

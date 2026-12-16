@@ -39,6 +39,12 @@ export function buyList(doc, now) {
   return { left, bought, today }
 }
 
+// 하나를 산 뒤 이어서 살 것: 살 것 목록(buyList)의 순서에서 그 예약을 뺀 첫 번째. 남은 것이 없으면 next는 null
+export function nextToBuy(doc, now, boughtId) {
+  const left = buyList(doc, now).left.filter(row => row.booking.id !== boughtId)
+  return { next: left[0] ?? null, leftCount: left.length }
+}
+
 // 통화별 합계. 1인 금액은 인원을 곱하고, 인원을 모르면 1인 금액 그대로 더하고 perPersonUnknown을 표시한다.
 // 범위 금액(amountMax)은 min~max로 더한다
 export function totals(doc) {

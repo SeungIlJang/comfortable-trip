@@ -91,9 +91,9 @@ async function copyPrompt() {
         <span class="sr-only">AI의 답</span>
         <textarea v-model="pasted" class="input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{ "format": "modu-trip", ... }' />
       </label>
-      <div class="row" style="display:flex;gap:8px">
-        <button type="button" class="btn" style="flex:1" @click="pasteFromClipboard"><Icon name="clipboard-text" />클립보드에서</button>
-        <button type="button" class="btn primary" style="flex:1" @click="readPasted"><Icon name="check" />읽기</button>
+      <div class="btn-row">
+        <button type="button" class="btn large" @click="pasteFromClipboard"><Icon name="clipboard-text" />클립보드에서</button>
+        <button type="button" class="btn primary large" @click="readPasted"><Icon name="check" />읽기</button>
       </div>
       <p v-if="pasteError" class="notice danger small" role="alert">{{ pasteError }}</p>
     </section>

@@ -1,5 +1,6 @@
 <script setup>
 // 예약 하나: 정하기(후보), 샀는지, 어디서·얼마, 예약번호·메모, 사는 방법 가이드, 이 예약을 쓰는 일정
+// "샀어요"로 바꾸면 같은 카드가 다음 할 일로 바뀐다: 예약번호 적기 → 다음 살 것(없으면 체크리스트)
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
@@ -7,7 +8,7 @@ import CandidatePicker from '../components/CandidatePicker.vue'
 import LinkList from '../components/LinkList.vue'
 import { currentTrip, setPurchaseStatus, setConfirmation, setMemo, decideBooking } from '../store/trips.js'
 import { now } from '../time/clock.js'
-import { buyState, homeToday } from '../trip/buy.js'
+import { buyState, homeToday, nextToBuy } from '../trip/buy.js'
 import { buyBadge, PURCHASE_LABELS, zoneName, START_LABEL, END_LABEL } from '../trip/labels.js'
 import { BOOKING_TYPE_ICONS, BOOKING_TYPE_LABELS, dateLabel, priceLabel } from '../utils/format.js'
 import { showToast } from '../store/toast.js'
@@ -22,6 +23,9 @@ const state = computed(() => booking.value && buyState(booking.value, homeToday(
 const badge = computed(() => booking.value && buyBadge(booking.value, state.value))
 const guide = computed(() => booking.value?.guideId ? doc.value.guides.find(entry => entry.id === booking.value.guideId) : null)
 const usedBy = computed(() => doc.value.days.flatMap(day => day.items.filter(item => item.bookingId === booking.value?.id).map(item => ({ day, item }))))
+const bought = computed(() => booking.value?.purchase.status === 'done')
+const after = computed(() => (bought.value ? nextToBuy(doc.value, now.value, booking.value.id) : null))
+const hasBuyInfo = computed(() => Boolean(booking.value && (booking.value.purchase.deadline || booking.value.purchase.where || booking.value.purchase.url)))
 const showPicker = computed(() => booking.value && (booking.value.decided === false || booking.value.candidates.length > 0))
 
 const confirmation = ref('')
@@ -92,13 +96,56 @@ const endLabel = point => point ? [point.place, point.date ? dateLabel(point.dat
           <Icon v-if="booking.purchase.status === status" name="check" :size="20" />{{ PURCHASE_LABELS[status] }}
         </button>
       </div>
-      <dl class="facts">
-        <template v-if="booking.purchase.deadline"><dt>기한</dt><dd>{{ dateLabel(booking.purchase.deadline) }}까지</dd></template>
-        <template v-if="booking.purchase.where"><dt>사는 곳</dt><dd>{{ booking.purchase.where }}</dd></template>
-        <template v-if="booking.price"><dt>금액</dt><dd>{{ priceLabel(booking.price) }}</dd></template>
-      </dl>
-      <LinkList v-if="booking.purchase.url" :links="[{ title: '사는 곳 열기', url: booking.purchase.url }]" />
-      <RouterLink v-if="guide" class="btn block" :to="`/guide/${guide.id}`"><Icon name="list-check" />{{ guide.title }} 따라 하기</RouterLink>
+      <template v-if="bought">
+        <p class="notice done small" role="status">
+          <Icon name="circle-check" />
+          <span>{{ booking.confirmation ? '샀어요. 예약번호도 적어 뒀어요.' : '샀어요. 예약번호를 받았으면 적어 두세요. 현장에서 바로 보여 줄 수 있어요.' }}</span>
+        </p>
+        <div class="field">
+          <label class="label" for="confirmation">예약번호</label>
+          <input id="confirmation" v-model="confirmation" class="input" type="text" maxlength="60" autocomplete="off" placeholder="없으면 비워 두세요" @change="saveConfirmation" @blur="saveConfirmation">
+        </div>
+        <div v-if="after.next" class="next-step">
+          <h3 class="small muted">다음 살 것 · {{ after.leftCount }}개 남았어요</h3>
+          <RouterLink class="tap-row next-row" replace :to="`/buy/${after.next.booking.id}`">
+            <Icon class="lead" :name="BOOKING_TYPE_ICONS[after.next.booking.type]" />
+            <span class="main">
+              <b>{{ after.next.booking.title }}</b>
+              <span class="status" :class="buyBadge(after.next.booking, after.next.state).tone" style="align-self:flex-start">
+                <Icon :name="buyBadge(after.next.booking, after.next.state).icon" :size="18" />{{ buyBadge(after.next.booking, after.next.state).text }}
+              </span>
+            </span>
+            <Icon class="end" name="chevron-right" />
+          </RouterLink>
+        </div>
+        <div v-else class="next-step">
+          <h3 class="small muted">살 것을 모두 샀어요</h3>
+          <RouterLink class="btn block" to="/checklist"><Icon name="checklist" />체크리스트 보기</RouterLink>
+        </div>
+        <dl v-if="booking.price" class="facts">
+          <dt>금액</dt><dd>{{ priceLabel(booking.price) }}</dd>
+        </dl>
+        <RouterLink v-if="guide" class="btn block" :to="`/guide/${guide.id}`"><Icon name="list-check" />{{ guide.title }} 따라 하기</RouterLink>
+        <details v-if="hasBuyInfo" class="fold">
+          <summary>살 때 정보 다시 보기<Icon name="chevron-down" class="chev" /></summary>
+          <div class="fold-body">
+            <dl class="facts">
+              <template v-if="booking.purchase.deadline"><dt>기한</dt><dd>{{ dateLabel(booking.purchase.deadline) }}까지</dd></template>
+              <template v-if="booking.purchase.where"><dt>사는 곳</dt><dd>{{ booking.purchase.where }}</dd></template>
+            </dl>
+            <LinkList v-if="booking.purchase.url" :links="[{ title: '사는 곳 열기', url: booking.purchase.url }]" />
+          </div>
+        </details>
+      </template>
+      <template v-else>
+        <dl class="facts">
+          <template v-if="booking.purchase.deadline"><dt>기한</dt><dd>{{ dateLabel(booking.purchase.deadline) }}까지</dd></template>
+          <template v-if="booking.purchase.where"><dt>사는 곳</dt><dd>{{ booking.purchase.where }}</dd></template>
+          <template v-if="booking.price"><dt>금액</dt><dd>{{ priceLabel(booking.price) }}</dd></template>
+        </dl>
+        <LinkList v-if="booking.purchase.url" :links="[{ title: '사는 곳 열기', url: booking.purchase.url }]" />
+        <RouterLink v-if="guide" class="btn block" :to="`/guide/${guide.id}`"><Icon name="list-check" />{{ guide.title }} 따라 하기</RouterLink>
+      </template>
     </section>
 
     <section class="card">
@@ -119,8 +166,9 @@ const endLabel = point => point ? [point.place, point.date ? dateLabel(point.dat
     </section>
 
     <section class="card">
-      <h2 class="section-title"><Icon name="note" />예약번호와 메모</h2>
-      <div class="field">
+      <h2 class="section-title"><Icon name="note" />{{ bought ? '메모' : '예약번호와 메모' }}</h2>
+      <!-- 샀으면 예약번호 칸은 위 "샀나요?" 카드로 올라간다 -->
+      <div v-if="!bought" class="field">
         <label class="label" for="confirmation">예약번호</label>
         <input id="confirmation" v-model="confirmation" class="input" type="text" maxlength="60" autocomplete="off" @change="saveConfirmation" @blur="saveConfirmation">
       </div>
