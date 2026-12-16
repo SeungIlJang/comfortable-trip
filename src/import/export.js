@@ -23,6 +23,7 @@ export function exportDoc(record, now = Date.now()) {
     added: [...(state.added ?? [])],
     edited: [...(state.edited ?? [])],
     reviewDone: [...(state.reviewDone ?? [])],
+    reviewAnswers: clone(state.reviewAnswers ?? {}),
     chosenOptions: clone(state.chosenOptions ?? {})
   }
   return out

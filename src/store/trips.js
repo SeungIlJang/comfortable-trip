@@ -25,12 +25,12 @@ export async function loadTrips(now = Date.now()) {
 // randomUUID는 보안 컨텍스트에서만 된다(같은 와이파이의 휴대폰으로 개발 서버를 열면 아님).
 export const newTripId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 
-export const emptyState = () => ({ memos: {}, guideProgress: {}, added: [], edited: [], reviewDone: [], chosenOptions: {}, importedAt: null, updatedAt: null })
+export const emptyState = () => ({ memos: {}, guideProgress: {}, added: [], edited: [], reviewDone: [], reviewAnswers: {}, chosenOptions: {}, importedAt: null, updatedAt: null })
 
 const copy = value => JSON.parse(JSON.stringify(value))
 
 // 가져온 여행을 새로 추가한다. base는 사용자가 확인 화면에서 고치기 전, 파일에 있던 그대로의 값.
-export async function addTrip({ doc, base, edited = [], reviewDone = [] }) {
+export async function addTrip({ doc, base, edited = [], reviewDone = [], reviewAnswers = {} }) {
   const { appState, ...plain } = copy(doc)
   const { appState: _ignored, ...plainBase } = copy(base ?? doc)
   const now = new Date().toISOString()
@@ -41,6 +41,7 @@ export async function addTrip({ doc, base, edited = [], reviewDone = [] }) {
     added: appState?.added ?? [],
     edited: [...new Set([...(appState?.edited ?? []), ...edited])],
     reviewDone: [...new Set([...(appState?.reviewDone ?? []), ...reviewDone])],
+    reviewAnswers: { ...(appState?.reviewAnswers ?? {}), ...reviewAnswers },
     chosenOptions: appState?.chosenOptions ?? {},
     importedAt: now,
     updatedAt: now
@@ -116,6 +117,13 @@ export const setQuestionDone = (tripId, key, done) =>
   change(tripId, (doc, state) => {
     state.reviewDone = state.reviewDone.filter(entry => entry !== key)
     if (done) state.reviewDone.push(key)
+  })
+
+// 선택지가 있는 질문의 답. answer가 비면 "나중에 정하기"로 되돌린다
+export const setQuestionAnswer = (tripId, key, answer) =>
+  change(tripId, (doc, state) => {
+    if (answer?.trim()) state.reviewAnswers[key] = answer.trim()
+    else delete state.reviewAnswers[key]
   })
 
 // A안·B안 고르기. optionId가 null이면 고른 것을 취소

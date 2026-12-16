@@ -22,7 +22,7 @@ export function homeSummary(record, now, notify = null) {
   const days = daysUntilStart(doc, now)
   const buy = buyList(doc, now)
   const prep = prepDue(doc, now, prepTimes(notify))
-  const undecided = undecidedList(doc, chosen, openQuestions(doc, record.state?.reviewDone ?? []))
+  const undecided = undecidedList(doc, chosen, openQuestions(doc, record.state))
   const checks = progress(doc.checklist)
   const today = phase === 'during' ? todayOf(doc, now) : null
   const todayChoice = today && needsChoice(today, chosen)

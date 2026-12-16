@@ -6,7 +6,10 @@ import Icon from './Icon.vue'
 const props = defineProps({
   candidates: { type: Array, default: () => [] },
   current: { type: String, default: null }, // 지금 정한 값(없으면 null)
-  what: { type: String, default: '어디로' } // "어디로 할지 정해 주세요"
+  what: { type: String, default: '어디로' }, // "어디로 할지 정해 주세요"
+  // AI 질문에 답할 때: 설명 글 대신 맨 아래에 "나중에 정하기"를 선택지로 둔다
+  later: { type: Boolean, default: false },
+  typedHint: { type: String, default: '다른 곳이면 직접 적기' }
 })
 const emit = defineEmits(['choose'])
 
@@ -37,8 +40,8 @@ function submitTyped() {
       <button type="button" class="btn compact" @click="editing = true"><Icon name="pencil" :size="20" />바꾸기</button>
     </div>
     <template v-else>
-      <p v-if="!current" class="muted small">{{ what }} 할지 아직 정하지 않았어요. 하나를 누르면 정한 것으로 바뀌어요.</p>
-      <div v-if="candidates.length" class="choices" role="group" aria-label="후보">
+      <p v-if="!current && !later" class="muted small">{{ what }} 할지 아직 정하지 않았어요. 하나를 누르면 정한 것으로 바뀌어요.</p>
+      <div v-if="candidates.length || later" class="choices" role="group" aria-label="후보">
         <button
           v-for="candidate in candidates"
           :key="candidate.name"
@@ -53,15 +56,22 @@ function submitTyped() {
             <span v-if="candidate.note" class="small muted">{{ candidate.note }}</span>
           </span>
         </button>
+        <button v-if="later" type="button" class="choice" :aria-pressed="current ? 'false' : 'true'" @click="choose(null)">
+          <Icon class="mark" :name="current ? 'circle' : 'clock'" />
+          <span class="main">
+            <b>나중에 정하기</b>
+            <span class="small muted">홈의 '정해야 할 것'에 남아요</span>
+          </span>
+        </button>
       </div>
       <form class="inline-form" @submit.prevent="submitTyped">
         <label class="sr-only" :for="inputId">직접 적기</label>
-        <input :id="inputId" v-model="typed" class="input" type="text" maxlength="80" :placeholder="candidates.length ? '다른 곳이면 직접 적기' : '정한 곳 적기'">
+        <input :id="inputId" v-model="typed" class="input" type="text" maxlength="80" :placeholder="candidates.length ? typedHint : '정한 곳 적기'">
         <button type="submit" class="btn" :disabled="!typed.trim()">정하기</button>
       </form>
       <div v-if="current" class="row-with-action">
         <button type="button" class="btn ghost" @click="editing = false">그대로 두기</button>
-        <button type="button" class="btn ghost" @click="choose(null)">아직 안 정함으로</button>
+        <button v-if="!later" type="button" class="btn ghost" @click="choose(null)">아직 안 정함으로</button>
       </div>
       <p v-if="current && !isCandidate" class="small muted">지금 정한 곳: {{ current }}</p>
     </template>

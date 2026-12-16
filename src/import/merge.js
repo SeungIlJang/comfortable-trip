@@ -220,7 +220,8 @@ export function mergeState(state, incomingAppState, doc) {
     chosenOptions,
     added: existing([...(state.added ?? []), ...(from.added ?? [])]),
     edited: existing([...(state.edited ?? []), ...(from.edited ?? [])]),
-    reviewDone: [...new Set([...(state.reviewDone ?? []), ...(from.reviewDone ?? [])])]
+    reviewDone: [...new Set([...(state.reviewDone ?? []), ...(from.reviewDone ?? [])])],
+    reviewAnswers: { ...(from.reviewAnswers ?? {}), ...(state.reviewAnswers ?? {}) }
   }
 }
 

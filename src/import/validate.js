@@ -35,9 +35,9 @@ export const KEYS = {
   step: ['id', 'title', 'detail', 'sign', 'links'],
   check: ['id', 'group', 'title', 'note', 'due', 'done'],
   note: ['title', 'text'],
-  review: ['ref', 'question'],
+  review: ['ref', 'question', 'options'],
   link: ['title', 'url'],
-  appState: ['app', 'tripId', 'exportedAt', 'memos', 'guideProgress', 'added', 'edited', 'reviewDone', 'chosenOptions']
+  appState: ['app', 'tripId', 'exportedAt', 'memos', 'guideProgress', 'added', 'edited', 'reviewDone', 'reviewAnswers', 'chosenOptions']
 }
 
 const TIMEZONE_ALIASES = { KST: 'Asia/Seoul', JST: 'Asia/Tokyo', 'SEOUL': 'Asia/Seoul', 'TOKYO': 'Asia/Tokyo', UTC: 'UTC' }
@@ -641,6 +641,7 @@ function readAppState(ctx, root) {
     added: strings(raw.added),
     edited: strings(raw.edited),
     reviewDone: strings(raw.reviewDone),
+    reviewAnswers: stringMap(raw.reviewAnswers),
     chosenOptions: stringMap(raw.chosenOptions)
   }
 }
@@ -682,7 +683,11 @@ export function validateTrip(raw) {
   const review = list(ctx, root, 'review', [], (entry, path) => {
     const r = keyed(ctx, entry, path, 'review')
     const question = text(ctx, r, 'question', path, { required: true })
-    return question ? { ref: text(ctx, r, 'ref', path), question, path } : null
+    // options는 없어도 되는 칸(예전 파일에는 없다). 글자가 아닌 것은 버리고 6개까지만
+    const options = Array.isArray(r.options)
+      ? [...new Set(r.options.filter(option => typeof option === 'string' && option.trim()).map(option => option.trim().slice(0, 40)))].slice(0, 6)
+      : []
+    return question ? { ref: text(ctx, r, 'ref', path), question, options, path } : null
   })
   const appState = readAppState(ctx, root)
 

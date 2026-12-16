@@ -22,6 +22,11 @@ const choices = reactive({})
 const saving = ref(false)
 
 const left = computed(() => plan.value ? plan.value.conflicts.filter(entry => !choices[entry.id]).length : 0)
+// 항목은 그대로여도 질문이 바뀌었거나 확인 화면에서 질문에 답했으면 그것은 저장한다
+const reviewChanged = computed(() => Boolean(target.value) && (
+  pending.reviewDone.length > 0 || Object.keys(pending.reviewAnswers ?? {}).length > 0 ||
+  JSON.stringify(target.value.doc.review ?? []) !== JSON.stringify(pending.doc.review ?? [])
+))
 const nothingChanged = computed(() => plan.value && !plan.value.conflicts.length && !plan.value.counts.added && !plan.value.counts.removed && !plan.value.counts.changed)
 
 // 같은 항목의 여러 칸은 한 줄로 묶는다
@@ -65,10 +70,11 @@ async function apply() {
     const { doc } = plan.value.apply({ ...choices })
     const state = mergeState(target.value.state ?? {}, pending.doc.appState, doc)
     state.reviewDone = [...new Set([...(state.reviewDone ?? []), ...pending.reviewDone])]
+    state.reviewAnswers = { ...(state.reviewAnswers ?? {}), ...(pending.reviewAnswers ?? {}) }
     state.edited = [...new Set([...(state.edited ?? []), ...pending.edited])]
     await replaceTrip(target.value.id, { doc, base: pending.base, state })
     clearDraft()
-    showToast('바뀐 것을 반영했어요', 'check')
+    showToast(nothingChanged.value ? '질문에 답한 것을 저장했어요' : '바뀐 것을 반영했어요', 'check')
     router.replace('/')
   } catch {
     showToast('저장하지 못했어요. 기기 저장 공간을 확인하세요', 'alert-triangle')
@@ -82,7 +88,7 @@ async function addSeparately() {
   try {
     const { appState, ...doc } = pending.doc
     // 다른 여행으로 넣으므로 파일의 여행 id는 쓰지 않는다
-    await addTrip({ doc: appState ? { ...doc, appState: { ...appState, tripId: null } } : doc, base: pending.base, edited: pending.edited, reviewDone: pending.reviewDone })
+    await addTrip({ doc: appState ? { ...doc, appState: { ...appState, tripId: null } } : doc, base: pending.base, edited: pending.edited, reviewDone: pending.reviewDone, reviewAnswers: pending.reviewAnswers })
     clearDraft()
     showToast('새 여행으로 넣었어요', 'check')
     router.replace('/')
@@ -200,7 +206,7 @@ async function addSeparately() {
 
       <div class="bottom-actions">
         <div class="inner">
-          <button v-if="nothingChanged" type="button" class="btn primary large block" @click="cancel"><Icon name="check" />확인</button>
+          <button v-if="nothingChanged" type="button" class="btn primary large block" @click="reviewChanged ? apply() : cancel()"><Icon name="check" />확인</button>
           <button v-else type="button" class="btn primary large block" :aria-disabled="left ? 'true' : undefined" :aria-busy="saving" @click="apply">
             <Icon name="git-merge" />{{ left ? `물어볼 것 ${left}개에 답해 주세요` : '바뀐 것 반영하기' }}
           </button>

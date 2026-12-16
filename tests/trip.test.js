@@ -214,11 +214,15 @@ test('AI questions stay open until a candidate is picked or they are marked done
   booking.provider = booking.candidates[0].name
   booking.decided = true
   assert.deepEqual(openQuestions(doc).map(entry => entry.ref), ['d2-a3'])
-  assert.deepEqual(openQuestions(doc, ['d2-a3']), [])
+  assert.deepEqual(openQuestions(doc, { reviewDone: ['d2-a3'] }), [])
+  // 질문의 선택지에서 고른 답도 질문을 닫는다
+  assert.deepEqual(taxi.options, ['택시', '버스'])
+  const answered = questionList(doc, { reviewAnswers: { 'd2-a3': '택시' } })[1]
+  assert.deepEqual([answered.answer, answered.open], ['택시', false])
 
   // 가리키는 항목이 없는 질문은 질문 글로 구분하고 질문 화면으로 간다
   doc.review.push({ ref: null, question: '여행자 보험을 들었나요?' })
-  const loose = openQuestions(doc, ['d2-a3'])[0]
+  const loose = openQuestions(doc, { reviewDone: ['d2-a3'] })[0]
   assert.deepEqual([loose.key, loose.to, loose.title], ['q:여행자 보험을 들었나요?', '/questions', null])
   assert.equal(questionKey({ ref: 'b1', question: 'x' }), 'b1')
   assert.equal(homeSummary({ doc, state: { chosenOptions: {}, reviewDone: ['d2-a3'] } }, kst('2026-12-01', '10:00')).undecided.filter(entry => entry.kind === 'question').length, 1)
