@@ -5,6 +5,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
 import CandidatePicker from '../components/CandidatePicker.vue'
+import QuestionNote from '../components/QuestionNote.vue'
 import LinkList from '../components/LinkList.vue'
 import { currentTrip, setPurchaseStatus, setConfirmation, setMemo, decideBooking } from '../store/trips.js'
 import { now } from '../time/clock.js'
@@ -80,6 +81,8 @@ const endLabel = point => point ? [point.place, point.date ? dateLabel(point.dat
       <h1>{{ booking.title }}</h1>
       <p v-if="booking.provider">{{ booking.provider }}</p>
     </header>
+
+    <QuestionNote :ref-id="booking.id" />
 
     <section v-if="showPicker" class="card" :class="{ todo: booking.decided === false }">
       <h2 class="section-title"><Icon name="help-circle" />{{ booking.decided === false ? '어디로 할지 정해 주세요' : '정한 곳' }}</h2>

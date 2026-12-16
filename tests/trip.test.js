@@ -12,6 +12,7 @@ import { buyList, totals, buyState, nextToBuy } from '../src/trip/buy.js'
 import { groupedChecklist, packingLeft, packingMessage, prepDue, isEssential } from '../src/trip/checklist.js'
 import { undecidedList } from '../src/trip/decide.js'
 import { homeSummary } from '../src/trip/home.js'
+import { questionList, openQuestions, questionKey } from '../src/trip/questions.js'
 import { nowView } from '../src/trip/now.js'
 
 const jeju = () => readTripText(readFileSync(new URL('../samples/jeju-2026-12.trip.json', import.meta.url), 'utf8')).doc
@@ -194,4 +195,31 @@ test('overdue purchases come before everything else before the trip', () => {
   const top = homeSummary(record(doc), kst('2027-03-05', '09:00')).top
   assert.equal(top.kind, 'buy-overdue')
   assert.equal(top.to, '/buy/b2')
+})
+
+test('AI questions stay open until a candidate is picked or they are marked done', () => {
+  const doc = readTripText(readFileSync(new URL('../samples/busan-test-2026-12-16.trip.json', import.meta.url), 'utf8')).doc
+  const [dinner, taxi] = questionList(doc)
+  assert.deepEqual([dinner.ref, dinner.pick, dinner.open, dinner.to], ['b3', true, true, '/buy/b3'])
+  assert.deepEqual([taxi.ref, taxi.pick, taxi.open, taxi.to], ['d2-a3', false, true, '/days/item/d2-a3'])
+
+  // 이미 "정해야 할 것"에 있는 예약에는 질문 글만 붙고, 없는 항목은 줄이 하나 더 생긴다
+  const list = undecidedList(doc, {}, openQuestions(doc))
+  assert.equal(list.find(entry => entry.id === 'b3').question, dinner.question)
+  assert.equal(list.filter(entry => entry.kind === 'question').length, 1)
+  assert.equal(list.length, undecidedList(doc).length + 1)
+
+  // 후보를 고르면 답한 것, 후보가 없으면 표시해야 닫힌다
+  const booking = doc.bookings.find(entry => entry.id === 'b3')
+  booking.provider = booking.candidates[0].name
+  booking.decided = true
+  assert.deepEqual(openQuestions(doc).map(entry => entry.ref), ['d2-a3'])
+  assert.deepEqual(openQuestions(doc, ['d2-a3']), [])
+
+  // 가리키는 항목이 없는 질문은 질문 글로 구분하고 질문 화면으로 간다
+  doc.review.push({ ref: null, question: '여행자 보험을 들었나요?' })
+  const loose = openQuestions(doc, ['d2-a3'])[0]
+  assert.deepEqual([loose.key, loose.to, loose.title], ['q:여행자 보험을 들었나요?', '/questions', null])
+  assert.equal(questionKey({ ref: 'b1', question: 'x' }), 'b1')
+  assert.equal(homeSummary({ doc, state: { chosenOptions: {}, reviewDone: ['d2-a3'] } }, kst('2026-12-01', '10:00')).undecided.filter(entry => entry.kind === 'question').length, 1)
 })

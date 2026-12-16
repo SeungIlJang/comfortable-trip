@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
 import CandidatePicker from '../components/CandidatePicker.vue'
+import QuestionNote from '../components/QuestionNote.vue'
 import LinkList from '../components/LinkList.vue'
 import { currentTrip, decideItem } from '../store/trips.js'
 import { now } from '../time/clock.js'
@@ -79,6 +80,8 @@ async function decide(name) {
         <span v-if="optionHidden">이날은 다른 안으로 정해서 알림과 지금 할 일에는 나오지 않아요.</span>
       </div>
     </div>
+
+    <QuestionNote :ref-id="item.id" />
 
     <section v-if="item.candidates.length" class="card" :class="{ todo: !item.place }">
       <h2 class="section-title"><Icon name="help-circle" />{{ item.place ? '정한 곳' : '어디로 갈지 정해 주세요' }}</h2>

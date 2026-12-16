@@ -111,6 +111,13 @@ export const decideBooking = (tripId, bookingId, name) =>
 export const decideItem = (tripId, itemId, name) =>
   change(tripId, doc => { itemOf(doc, itemId).place = name?.trim() || null }, [`${itemId}.place`])
 
+// AI가 물어본 것(review)을 해결했다고 표시하거나 다시 연다. key는 questions.js의 questionKey
+export const setQuestionDone = (tripId, key, done) =>
+  change(tripId, (doc, state) => {
+    state.reviewDone = state.reviewDone.filter(entry => entry !== key)
+    if (done) state.reviewDone.push(key)
+  })
+
 // A안·B안 고르기. optionId가 null이면 고른 것을 취소
 export const chooseOption = (tripId, date, optionId) =>
   change(tripId, (doc, state) => {

@@ -5,6 +5,8 @@
 import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
+import CandidatePicker from '../components/CandidatePicker.vue'
+import { questionKey } from '../trip/questions.js'
 import { draft, clearDraft } from '../store/draft.js'
 import { addTrip, tripStore } from '../store/trips.js'
 import { findMatches } from '../import/merge.js'
@@ -52,11 +54,28 @@ function update(gap, value) {
   edited.value.add(`${gap.ref}.${gap.field.join('.')}`)
 }
 
-// review 질문마다: 가리키는 항목, 원문, 그 항목의 빈 값
+// review 질문마다: 가리키는 항목, 원문, 그 항목의 빈 값.
+// pick: 후보가 있는 예약·일정이라 여기서 고르면 답이 되는 질문. 나머지는 "해결했어요 / 나중에 볼게요"로 답한다
 const questions = !ok ? [] : doc.review.map((entry, index) => {
   const target = entry.ref ? findRef(doc, entry.ref) : null
-  return { key: `${index}`, ref: entry.ref, question: entry.question, target, gaps: gaps.filter(gap => gap.ref === entry.ref) }
+  const pick = (target?.kind === 'booking' && (target.entry.decided === false || target.entry.candidates.length > 0)) || (target?.kind === 'item' && target.entry.candidates.length > 0)
+  return { key: `${index}`, doneKey: questionKey(entry), ref: entry.ref, question: entry.question, target, pick, gaps: gaps.filter(gap => gap.ref === entry.ref) }
 })
+const pickedOf = question => (question.target.kind === 'booking' ? (question.target.entry.decided ? question.target.entry.provider : null) : question.target.entry.place)
+function pick(question, name) {
+  const entry = question.target.entry
+  const value = name?.trim() || null
+  if (question.target.kind === 'booking') {
+    entry.provider = value
+    entry.decided = Boolean(value)
+    edited.value.add(`${question.ref}.provider`).add(`${question.ref}.decided`)
+  } else {
+    entry.place = value
+    edited.value.add(`${question.ref}.place`)
+  }
+}
+const answered = question => (question.pick ? Boolean(pickedOf(question)) : reviewDone.value.has(question.key))
+const answeredCount = computed(() => questions.filter(answered).length)
 const askedRefs = new Set(doc.review?.map(entry => entry.ref) ?? [])
 const otherGaps = gaps.filter(gap => !askedRefs.has(gap.ref))
 const gapGroups = computed(() => {
@@ -70,10 +89,9 @@ const gapGroups = computed(() => {
 // 샀다고 표시한 예약에는 구매 기한을 묻지 않는다
 const shown = gap => !(gap.field.join('.') === 'purchase.deadline' && targetOf(gap)?.purchase?.status === 'done')
 const filledCount = computed(() => gaps.filter(gap => valueOf(gap) !== null && valueOf(gap) !== 'unknown').length)
-function toggleReview(question) {
-  const set = reviewDone.value
-  if (set.has(question.key)) set.delete(question.key)
-  else set.add(question.key)
+function setReview(question, done) {
+  if (done) reviewDone.value.add(question.key)
+  else reviewDone.value.delete(question.key)
 }
 
 const STATUS_OPTIONS = [
@@ -99,7 +117,8 @@ async function save() {
   }
   saving.value = true
   try {
-    const refs = [...reviewDone.value].map(key => questions[Number(key)]?.ref).filter(Boolean)
+    // 고르는 질문은 고른 값이 답이라 따로 적지 않는다
+    const refs = questions.filter(question => !question.pick && reviewDone.value.has(question.key)).map(question => question.doneKey)
     // 이미 있는 여행을 다시 가져온 것이면 합치기 화면에서 바뀐 것을 보여 주고 묻는다
     const target = tripStore.trips.find(trip => trip.id === draft.target) ?? null
     const matches = target ? { exact: target, similar: [] } : findMatches(tripStore.trips, doc)
@@ -231,8 +250,9 @@ function again() {
 
     <!-- review 질문 -->
     <section v-if="questions.length" class="section" aria-labelledby="review-title">
-      <h2 id="review-title" class="section-title"><Icon name="help-circle" />AI가 확인해 달래요 ({{ reviewDone.size }} / {{ questions.length }})</h2>
-      <div v-for="question in questions" :key="question.key" :class="['card', reviewDone.has(question.key) ? 'done' : '']">
+      <h2 id="review-title" class="section-title"><Icon name="help-circle" />AI가 정하지 못한 것 ({{ answeredCount }} / {{ questions.length }})</h2>
+      <p class="small muted">계획을 옮기면서 확실하지 않아 물어본 것이에요. 지금 정해도 되고, 가져온 뒤에 정해도 돼요.</p>
+      <div v-for="question in questions" :key="question.key" :class="['card', answered(question) ? 'done' : '']">
         <p><b>{{ question.question }}</b></p>
         <p v-if="question.target" class="small muted">대상: {{ question.target.title }}</p>
         <p v-if="question.target?.source" class="source"><Icon name="quote" :size="18" /><span>원문: {{ question.target.source }}</span></p>
@@ -244,11 +264,13 @@ function again() {
             <button v-for="option in STATUS_OPTIONS" :key="option.value" type="button" :aria-pressed="valueOf(gap) === option.value" @click="update(gap, option.value)"><Icon :name="option.icon" :size="18" />{{ option.label }}</button>
           </div>
         </div></template>
-        <button type="button" :class="['btn', 'block', reviewDone.has(question.key) ? '' : 'primary']" :aria-pressed="reviewDone.has(question.key)" @click="toggleReview(question)">
-          <Icon :name="reviewDone.has(question.key) ? 'circle-check' : 'check'" />{{ reviewDone.has(question.key) ? '확인했어요' : '확인 완료로 표시' }}
-        </button>
+        <CandidatePicker v-if="question.pick" :candidates="question.target.entry.candidates" :current="pickedOf(question)" @choose="pick(question, $event)" />
+        <div v-else class="segmented" role="group" aria-label="이 질문">
+          <button type="button" :aria-pressed="reviewDone.has(question.key)" @click="setReview(question, true)"><Icon name="circle-check" :size="18" />해결했어요</button>
+          <button type="button" :aria-pressed="!reviewDone.has(question.key)" @click="setReview(question, false)"><Icon name="clock" :size="18" />나중에 볼게요</button>
+        </div>
       </div>
-      <p class="small muted">확인하지 않은 질문도 가져온 뒤 다시 볼 수 있어요.</p>
+      <p class="small muted">남겨 둔 질문은 가져온 뒤 홈의 '정해야 할 것'에 나와요.</p>
     </section>
 
     <!-- 질문에 없는 빈 값 -->

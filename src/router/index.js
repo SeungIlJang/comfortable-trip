@@ -11,6 +11,7 @@ const routes = [
   { path: '/days', component: () => import('../views/DaysView.vue'), meta: { tabs: true, trip: true } },
   { path: '/days/item/:id', component: () => import('../views/ItemView.vue'), meta: { tabs: true, trip: true, tab: '/days' } },
   { path: '/checklist', component: () => import('../views/ChecklistView.vue'), meta: { tabs: true, trip: true } },
+  { path: '/questions', component: () => import('../views/QuestionsView.vue'), meta: { trip: true } },
   { path: '/now', component: () => import('../views/NowView.vue'), meta: { trip: true } },
   { path: '/guide/:id', component: () => import('../views/GuideView.vue'), meta: { trip: true } },
   { path: '/import', component: () => import('../views/ImportView.vue') },

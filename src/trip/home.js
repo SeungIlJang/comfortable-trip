@@ -5,6 +5,7 @@ import { prepTimes } from '../notify/plan.js'
 import { buyList, isUrgent } from './buy.js'
 import { prepDue, packingLeft, packingMessage, progress, isEssential } from './checklist.js'
 import { undecidedList } from './decide.js'
+import { openQuestions } from './questions.js'
 
 // 출발이 이만큼 남았을 때부터 정하지 않은 것을 안 산 것보다 앞에 둔다
 const DECIDE_SOON_DAYS = 7
@@ -21,7 +22,7 @@ export function homeSummary(record, now, notify = null) {
   const days = daysUntilStart(doc, now)
   const buy = buyList(doc, now)
   const prep = prepDue(doc, now, prepTimes(notify))
-  const undecided = undecidedList(doc, chosen)
+  const undecided = undecidedList(doc, chosen, openQuestions(doc, record.state?.reviewDone ?? []))
   const checks = progress(doc.checklist)
   const today = phase === 'during' ? todayOf(doc, now) : null
   const todayChoice = today && needsChoice(today, chosen)
@@ -34,7 +35,9 @@ export function homeSummary(record, now, notify = null) {
     packingLeft: packingLeft(doc),
     top: null
   }
-  summary.top = phase === 'before' ? beforeAction(summary) : phase === 'during' ? duringAction(summary, doc, chosen) : afterAction()
+  // 맨 위 할 일은 후보 고르기까지만. 질문만 남은 것은 목록에는 보이지만 준비·살 것을 밀어내지 않는다
+  const picks = { ...summary, undecided: undecided.filter(entry => entry.kind !== 'question') }
+  summary.top = phase === 'before' ? beforeAction(picks) : phase === 'during' ? duringAction(summary, doc, chosen) : afterAction()
   return summary
 }
 

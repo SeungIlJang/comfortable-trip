@@ -50,8 +50,9 @@ const prepShown = computed(() => {
   return { packing, tasks, hidden }
 })
 
-const KIND_ICONS = { booking: 'bed', item: 'map-pin', day: 'arrows-split' }
-const kindText = entry => entry.kind === 'day' ? `${entry.count}개 안 중 고르기` : `후보 ${entry.count}곳`
+const KIND_ICONS = { booking: 'bed', item: 'map-pin', day: 'arrows-split', question: 'help-circle' }
+const kindText = entry => entry.kind === 'day' ? `${entry.count}개 안 중 고르기` : entry.kind === 'question' ? 'AI가 물어본 것' : `후보 ${entry.count}곳`
+const whenText = entry => [entry.date ? dateLabel(entry.date) : entry.kind === 'question' ? null : '날짜 미정', kindText(entry)].filter(Boolean).join(' · ')
 </script>
 
 <template>
@@ -112,7 +113,7 @@ const kindText = entry => entry.kind === 'day' ? `${entry.count}개 안 중 고�
           <li v-for="entry in home.undecided" :key="`${entry.kind}-${entry.id}`">
             <RouterLink class="tap-row" :to="entry.to">
               <Icon class="lead" :name="KIND_ICONS[entry.kind]" />
-              <span class="main"><b>{{ entry.title }}</b><span class="small muted">{{ entry.date ? dateLabel(entry.date) : '날짜 미정' }} · {{ kindText(entry) }}</span></span>
+              <span class="main"><b>{{ entry.title }}</b><span class="small muted">{{ whenText(entry) }}</span><span v-if="entry.question" class="small">{{ entry.question }}</span></span>
               <Icon class="end" name="chevron-right" />
             </RouterLink>
           </li>
@@ -179,7 +180,7 @@ const kindText = entry => entry.kind === 'day' ? `${entry.count}개 안 중 고�
           <li v-for="entry in undecidedAhead" :key="`${entry.kind}-${entry.id}`">
             <RouterLink class="tap-row" :to="entry.to">
               <Icon class="lead" :name="KIND_ICONS[entry.kind]" />
-              <span class="main"><b>{{ entry.title }}</b><span class="small muted">{{ dateLabel(entry.date) }} · {{ kindText(entry) }}</span></span>
+              <span class="main"><b>{{ entry.title }}</b><span class="small muted">{{ whenText(entry) }}</span><span v-if="entry.question" class="small">{{ entry.question }}</span></span>
               <Icon class="end" name="chevron-right" />
             </RouterLink>
           </li>
