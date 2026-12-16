@@ -168,6 +168,13 @@ test('during the trip: bookings before they start, checkout, and undecided place
   assert.equal(checkout.title, '11:00 체크아웃')
   assert.equal(checkout.body, '해운대 바다뷰 호텔\n짐을 챙겨 주세요')
 
+  // 렌터카는 반납 60분 전 (제주: 12월 21일 18:00 반납)
+  const car = planAll([record(jeju())], now).find(entry => entry.key.endsWith('return|b3'))
+  assert.equal(local(car.at), '2026-12-21 17:00')
+  assert.equal(car.title, '18:00 렌터카 반납')
+  assert.equal(car.body, '반납 장소: 제주공항 근처\n연료와 두고 내린 물건을 확인해 주세요')
+  assert.equal(car.route, '/buy/b3')
+
   // A안을 고르면 A안에서만 쓰는 해변열차도 알린다
   const a = during(planAll([record(busan(), { '2026-12-17': 'a' })], now))
   assert.ok(a.some(entry => entry.key.endsWith('booking|b4') && local(entry.at) === '2026-12-17 09:00'))

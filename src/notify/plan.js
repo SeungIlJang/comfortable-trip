@@ -10,7 +10,7 @@
 //              A안·B안을 아직 안 골랐으면 고르라고 한다
 //   bookings   시각이 있는 예약의 시작 전: 항공 180분, 열차·버스·배 60분, 식당·체험·입장권·렌터카 30분 (그곳 시각).
 //              안 샀으면 맨 앞에 적고, 타는 곳·예약번호를 함께. 고르지 않은 안에서만 쓰는 예약은 뺀다. 교통패스는 시각이 없어 뺀다
-//   checkout   숙소 체크아웃 60분 전
+//   checkout   숙소 체크아웃·렌터카 반납 60분 전
 //   undecided  후보가 남은(아직 안 정한) 식당·일정의 2시간 전
 //   items      (기본 꺼짐) 예약이 없는 일반 일정 10분 전
 //   evening    (기본 꺼짐) 여행 중 매일 21:00 내일 미리보기(내일 첫 일정, 안 고르기)
@@ -245,9 +245,14 @@ function tripEntries(record, notify, prefix) {
 
   if (notify.checkout.on) {
     for (const booking of doc.bookings) {
-      if (booking.type !== 'lodging') continue
+      if (booking.type !== 'lodging' && booking.type !== 'car') continue
       const end = pointAt(booking.end, booking)
       if (!end) continue
+      if (booking.type === 'car') {
+        const lines = [booking.end.place ? `반납 장소: ${booking.end.place}` : null, booking.confirmation ? `예약번호 ${booking.confirmation}` : null, '연료와 두고 내린 물건을 확인해 주세요'].filter(Boolean)
+        add(`return|${booking.id}`, 'checkout', end.at - minutes(notify.checkout.leadMinutes), `${booking.end.time} ${booking.title} 반납`, lines.join('\n'), `/buy/${booking.id}`)
+        continue
+      }
       add(`checkout|${booking.id}`, 'checkout', end.at - minutes(notify.checkout.leadMinutes), `${booking.end.time} 체크아웃`, `${booking.provider ?? booking.title}${booking.end.place && booking.end.place !== (booking.provider ?? booking.title) ? ` · ${booking.end.place}` : ''}\n짐을 챙겨 주세요`, `/buy/${booking.id}`)
     }
   }

@@ -133,10 +133,10 @@ const clampLong = value => Math.min(480, Math.max(0, Number.parseInt(value, 10) 
     </fieldset>
 
     <fieldset class="notify-group">
-      <legend><label class="check-line"><input v-model="notifySettings.checkout.on" type="checkbox">숙소 체크아웃</label></legend>
+      <legend><label class="check-line"><input v-model="notifySettings.checkout.on" type="checkbox">숙소 체크아웃·렌터카 반납</label></legend>
       <div class="slot" :class="{ off: !notifySettings.checkout.on }">
-        <span>체크아웃</span>
-        <input class="input mini" type="number" min="0" max="240" step="10" :value="notifySettings.checkout.leadMinutes" aria-label="체크아웃 몇 분 전" @change="notifySettings.checkout.leadMinutes = clampLead($event.target.value)">
+        <span>체크아웃·반납</span>
+        <input class="input mini" type="number" min="0" max="240" step="10" :value="notifySettings.checkout.leadMinutes" aria-label="체크아웃·반납 몇 분 전" @change="notifySettings.checkout.leadMinutes = clampLead($event.target.value)">
         <span>분 전</span>
       </div>
     </fieldset>
