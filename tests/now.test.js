@@ -60,7 +60,7 @@ test('the result depends only on the instant; the phone time zone is display onl
 })
 
 test('untimed items after the current one are listed in order until the next timed item', () => {
-  const doc = sample('trip.json')
+  const doc = sample('japan-2027-03.trip.json')
   const view = nowView(doc, {}, at('2027-03-18T12:00:00+09:00'))
   assert.equal(view.current.item.id, 'd1-3')
   assert.deepEqual(ids(view.between), ['d1-4', 'd1-5', 'd1-6'])

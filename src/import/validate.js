@@ -810,7 +810,7 @@ function checkDayOrder(ctx, rawDays) {
   }
 }
 
-// 카드번호·주민등록번호처럼 보이는 글 (변환 원칙 4: 계획에 있어도 넣지 않는다)
+// 카드번호·주민등록번호처럼 보이는 글 (변환 원칙 5: 계획에 있어도 넣지 않는다)
 export function sensitiveKind(value) {
   if (/(?<!\d)\d{6}-?[1-4]\d{6}(?!\d)/.test(value)) return 'rrn'
   for (const match of value.matchAll(/(?<![\d-])(?:\d[ -]?){12,18}\d(?![\d-])/g)) {

@@ -11,7 +11,7 @@ test('nothing received means nothing to open', () => {
 })
 
 test('a received file keeps its name and reads like a picked file', () => {
-  const text = readFileSync(new URL('../samples/trip.json', import.meta.url), 'utf8')
+  const text = readFileSync(new URL('../samples/japan-2027-03.trip.json', import.meta.url), 'utf8')
   const received = receivedDraft({ text, name: ' trip.json ' })
   assert.deepEqual({ origin: received.origin, name: received.name }, { origin: 'file', name: 'trip.json' })
   assert.equal(readTripText(received.text).fatal, null)

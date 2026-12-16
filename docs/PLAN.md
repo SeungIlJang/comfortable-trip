@@ -2,7 +2,7 @@
 
 진행: 계획 확인(권장안: 형식 수정안 F1~F8 모두, 디자인 A안 + 현장 화면 B안) → 1단계 완료 → 2단계 완료(추가 요구 10절 반영) → 3단계 완료(2026-12-15) → 4단계 완료(2026-12-16) → 5단계 완료(2026-12-16) → **6단계 완료**(2026-12-16). 기기에서 확인하는 방법은 docs/DEVICE_CHECKS.md.
 형식 수정안은 사용자가 먼저 넣은 변경(decided·candidates, days.options·items.option, address, car·ferry·activity) 위에 더했다.
-samples/trip.json이 생겨 시험용 파일은 따로 만들지 않았다(규칙 시험은 tests/helpers/fixture.js).
+samples/trip.json(지금은 samples/japan-2027-03.trip.json)이 생겨 시험용 파일은 따로 만들지 않았다(규칙 시험은 tests/helpers/fixture.js).
 
 읽은 것: docs/TRIP_FORMAT.md, 원본 계획(kyoto_osaka_trip_2027_transport.html), 모두의 인성측정(구조·버전·라이브 업데이트·테스트),
 모두의 팔자(DESIGN.md, src/styles/tokens.css, people.js·PeopleView), 집안의 모든것(expiryReminder.ts, utils/expiry.ts).

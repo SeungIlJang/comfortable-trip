@@ -8,7 +8,7 @@ const dir = new URL('../samples/', import.meta.url)
 const files = readdirSync(dir).filter(name => name.endsWith('.json'))
 
 test('there are real samples to check', () => {
-  assert.ok(files.includes('trip.json'))
+  assert.ok(files.includes('japan-2027-03.trip.json'))
 })
 
 for (const name of files) {
@@ -24,7 +24,7 @@ for (const name of files) {
 }
 
 test('the Kyoto–Osaka sample is read as the plan says', () => {
-  const { doc } = readTripText(readFileSync(new URL('trip.json', dir), 'utf8'))
+  const { doc } = readTripText(readFileSync(new URL('japan-2027-03.trip.json', dir), 'utf8'))
   const summary = summarize(doc)
   assert.equal(summary.startDate, '2027-03-18')
   assert.equal(summary.nights, 3)

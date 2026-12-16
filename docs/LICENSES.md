@@ -25,7 +25,7 @@
 
 직접 만든 것: 빈 상태 그림(`public/assets/empty-trip.svg`), 앱 아이콘·시작 화면(`scripts/build-app-assets.mjs`가 그림. 비행기 모양은 Tabler Icons의 plane, 알림 아이콘도 같음), 화면 디자인과 색. 인터넷의 사진이나 다른 앱의 화면은 쓰지 않았다.
 
-예시 여행(`samples/trip.json`)은 사용자가 자기 여행 계획을 변환한 파일이다. 앱 안의 "예시 여행"은 이 파일의 날짜를 오늘부터 2주 뒤로 옮겨 보여준다.
+예시 여행(`samples/japan-2027-03.trip.json`)은 사용자가 자기 여행 계획을 변환한 파일이다. 앱 안의 "예시 여행"은 이 파일의 날짜를 오늘부터 2주 뒤로 옮겨 보여준다.
 
 앱 안의 "설정 → 사용한 자료와 라이선스" 화면은 `src/data/licenses.js`를 보여 주고, 전문은 `npm run licenses`가 `public/licenses/`에 옮긴 글 파일이다.
 `tests/licenses.test.js`가 package.json의 dependencies가 모두 이 문서와 앱 목록에 있는지, 라이선스가 설치된 패키지와 같은지, 전문 파일이 있는지 확인한다.
