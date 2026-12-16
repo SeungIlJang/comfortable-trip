@@ -10,7 +10,7 @@
 | 항목 | 상태 | 내용 |
 |---|---|---|
 | 패키지 이름 | 확인 | `com.moduseries.comfortabletrip` (올린 뒤에는 바꿀 수 없다) |
-| 버전 | 확인 | versionCode 1, versionName 1.0.0 (`android/app/build.gradle`). 다시 올릴 때마다 versionCode를 1씩 올린다 |
+| 버전 | 확인 | versionCode 2, versionName 1.1.0 (1.1.0: 다른 앱에서 열기·공유받기 추가, nativeApi 2) (`android/app/build.gradle`). 다시 올릴 때마다 versionCode를 1씩 올린다 |
 | 대상 SDK | 확인 | targetSdk 36, compileSdk 36, minSdk 24 (Android 7.0 이상) |
 | 릴리스 AAB 빌드 | 확인 | `cd android; ./gradlew bundleRelease` 성공 → `android/app/build/outputs/bundle/release/app-release.aab` (약 6MB) |
 | 릴리스 서명 | **할 일** | 업로드 키가 아직 없다. 아래 2번. 다른 PC에서 GitHub로 소스를 받아 빌드하므로 키도 그 PC에서 만든다. 키 없이 만든 AAB는 Play Console이 받지 않는다 |

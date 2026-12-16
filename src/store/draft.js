@@ -6,7 +6,7 @@ import { readTripText } from '../import/index.js'
 // pending: 확인 화면에서 고친 뒤 합치기 화면으로 넘길 것 { doc, base, edited, reviewDone, matches }
 export const draft = reactive({ result: null, origin: null, name: null, text: '', target: null, pending: null })
 
-// origin: 'file' | 'paste' | 'example'
+// origin: 'file' | 'paste' | 'share'(다른 앱에서 공유받은 글) | 'example'
 export function readDraft(text, origin, name = null, target = null) {
   draft.text = text
   draft.origin = origin

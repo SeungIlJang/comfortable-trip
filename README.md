@@ -33,7 +33,7 @@ npm run build
 | `docs/STORE.md` | Play 스토어에 올리기 전 확인 결과, 서명 방법, Console 답변, 등록 문구. 그래픽은 `store-assets/` |
 | `docs/DEVICE_CHECKS.md` | 실제 기기에서만 확인할 수 있는 것과 확인 방법 |
 | `samples/` | 실제 변환 파일. `npm test`가 오류 없이 들어오는지 확인한다 |
-| `src/import/` | 가져오기(다른 부분과 분리): `extract.js` 너그럽게 읽기, `validate.js` 엄격한 검사, `messages.js` 사람이 읽을 문구, `repairPrompt.js` 수정 요청 문구, `review.js` 요약·빈 값, `index.js` 입구 |
+| `src/import/` | 가져오기(다른 부분과 분리): `extract.js` 너그럽게 읽기, `validate.js` 엄격한 검사, `messages.js` 사람이 읽을 문구, `repairPrompt.js` 수정 요청 문구, `review.js` 요약·빈 값, `inbox.js`·`receive.js` 다른 앱의 열기·공유로 받기(Android는 `MainActivity`에 등록한 `TripInboxPlugin`), `index.js` 입구 |
 | `src/time/zoned.js` | 시간대 계산(Intl, 라이브러리 없음) |
 | `src/store/` | 저장(`storage.js`), 여행(`trips.js`), 화면 설정, 가져오기 임시 결과 |
 | `src/styles/tokens.css` | 디자인 토큰 |

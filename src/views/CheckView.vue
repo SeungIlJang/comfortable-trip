@@ -34,7 +34,7 @@ const checkCount = problems.filter(issue => issue.level === 'warning').length
 const missing = summarizeMissing(issues)
 const cleanedLabels = (result?.cleaned ?? []).map(key => CLEANED_LABELS[key]).filter(Boolean)
 const cleaned = cleanedLabels.length ? josa(cleanedLabels.join(', '), '을', '를') : ''
-const originLabel = draft.origin === 'example' ? '예시 여행' : draft.origin === 'file' ? draft.name : '붙여 넣은 글'
+const originLabel = draft.origin === 'example' ? '예시 여행' : draft.origin === 'file' ? draft.name : draft.origin === 'share' ? '공유받은 글' : '붙여 넣은 글'
 
 const summary = computed(() => (ok ? summarize(doc) : null))
 const edited = ref(new Set())

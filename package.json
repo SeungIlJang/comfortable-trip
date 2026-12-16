@@ -4,7 +4,7 @@
   "private": true,
   "homepage": "https://seungiljang.github.io/comfortable-trip/",
   "liveUpdate": {
-    "nativeApi": 1
+    "nativeApi": 2
   },
   "type": "module",
   "engines": {

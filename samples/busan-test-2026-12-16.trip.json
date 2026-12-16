@@ -1,0 +1,320 @@
+{
+  "format": "modu-trip",
+  "version": 1,
+  "trip": {
+    "title": "부산 1박 2일 (테스트)",
+    "startDate": "2026-12-16",
+    "endDate": "2026-12-17",
+    "homeTimezone": "Asia/Seoul",
+    "travelers": 2,
+    "destinations": [
+      { "id": "busan", "name": "부산", "country": "대한민국", "timezone": "Asia/Seoul",
+        "startDate": "2026-12-16", "endDate": "2026-12-17" }
+    ]
+  },
+  "bookings": [
+    {
+      "id": "b1",
+      "type": "train",
+      "title": "서울역 → 부산역 KTX",
+      "provider": "코레일",
+      "decided": true,
+      "candidates": [],
+      "start": { "place": "서울역", "date": "2026-12-16", "time": "14:00", "timezone": "Asia/Seoul" },
+      "end": { "place": "부산역", "date": "2026-12-16", "time": "16:40", "timezone": "Asia/Seoul" },
+      "purchase": {
+        "status": "todo",
+        "deadline": "2026-12-16",
+        "where": "코레일톡 앱에서 예매. 출발 전까지",
+        "url": "https://www.letskorail.com/"
+      },
+      "price": { "amount": 59800, "amountMax": null, "currency": "KRW", "per": "person" },
+      "confirmation": null,
+      "notes": "출발 10분 전까지 타는 곳에 도착",
+      "guideId": "g1",
+      "links": [{ "title": "코레일 예매", "url": "https://www.letskorail.com/" }],
+      "source": "14시 KTX로 부산 출발"
+    },
+    {
+      "id": "b2",
+      "type": "lodging",
+      "title": "해운대 바다뷰 호텔",
+      "provider": "해운대 바다뷰 호텔",
+      "decided": true,
+      "candidates": [],
+      "start": { "place": "해운대 바다뷰 호텔", "date": "2026-12-16", "time": "15:00", "timezone": "Asia/Seoul" },
+      "end": { "place": "해운대 바다뷰 호텔", "date": "2026-12-17", "time": "11:00", "timezone": "Asia/Seoul" },
+      "purchase": {
+        "status": "done",
+        "deadline": null,
+        "where": "숙박 앱에서 결제 완료",
+        "url": null
+      },
+      "price": { "amount": 140000, "amountMax": null, "currency": "KRW", "per": "total" },
+      "confirmation": null,
+      "notes": "체크인 15시부터, 체크아웃 11시. 짐은 프런트에 맡길 수 있음",
+      "guideId": "g2",
+      "links": [],
+      "source": "해운대 숙소 1박 결제함"
+    },
+    {
+      "id": "b3",
+      "type": "restaurant",
+      "title": "첫날 저녁 식당",
+      "provider": null,
+      "decided": false,
+      "candidates": [
+        { "name": "해운대 암소갈비", "note": "대기 길 수 있음. 예약 권장" },
+        { "name": "해운대 돼지국밥", "note": "숙소에서 걸어서 5분, 예약 없이" }
+      ],
+      "start": { "place": "해운대", "date": "2026-12-16", "time": "18:40", "timezone": "Asia/Seoul" },
+      "end": null,
+      "purchase": {
+        "status": "todo",
+        "deadline": "2026-12-16",
+        "where": "전화 또는 지도 앱에서 예약",
+        "url": null
+      },
+      "price": { "amount": 15000, "amountMax": 45000, "currency": "KRW", "per": "person" },
+      "confirmation": null,
+      "notes": null,
+      "guideId": null,
+      "links": [],
+      "source": "저녁은 갈비나 국밥"
+    },
+    {
+      "id": "b4",
+      "type": "ticket",
+      "title": "블루라인파크 해변열차",
+      "provider": "블루라인파크",
+      "decided": true,
+      "candidates": [],
+      "start": { "place": "미포정거장", "date": "2026-12-17", "time": "09:30", "timezone": "Asia/Seoul" },
+      "end": { "place": "청사포정거장", "date": "2026-12-17", "time": "10:00", "timezone": "Asia/Seoul" },
+      "purchase": {
+        "status": "todo",
+        "deadline": "2026-12-17",
+        "where": "공식 홈페이지 또는 미포정거장 매표소",
+        "url": "https://www.bluelinepark.com/"
+      },
+      "price": { "amount": 7000, "amountMax": null, "currency": "KRW", "per": "person" },
+      "confirmation": null,
+      "notes": "A안을 고를 때만 산다",
+      "guideId": "g3",
+      "links": [{ "title": "블루라인파크", "url": "https://www.bluelinepark.com/" }],
+      "source": "해변열차 타기"
+    },
+    {
+      "id": "b5",
+      "type": "train",
+      "title": "부산역 → 서울역 KTX",
+      "provider": "코레일",
+      "decided": true,
+      "candidates": [],
+      "start": { "place": "부산역", "date": "2026-12-17", "time": "16:00", "timezone": "Asia/Seoul" },
+      "end": { "place": "서울역", "date": "2026-12-17", "time": "18:40", "timezone": "Asia/Seoul" },
+      "purchase": {
+        "status": "todo",
+        "deadline": "2026-12-16",
+        "where": "코레일톡 앱에서 예매. 오늘 안에 사 두기",
+        "url": "https://www.letskorail.com/"
+      },
+      "price": { "amount": 59800, "amountMax": null, "currency": "KRW", "per": "person" },
+      "confirmation": null,
+      "notes": null,
+      "guideId": "g1",
+      "links": [{ "title": "코레일 예매", "url": "https://www.letskorail.com/" }],
+      "source": "16시 KTX로 서울 복귀"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-16",
+      "title": "서울 → 부산, 해운대와 광안리 야경",
+      "destinationId": "busan",
+      "options": [],
+      "items": [
+        { "id": "d1-1", "time": "13:40", "endTime": null, "timezone": null,
+          "title": "서울역 도착, 타는 곳 확인", "place": "서울역", "address": null,
+          "detail": "전광판에서 열차 번호와 타는 곳 확인", "option": null, "candidates": [],
+          "bookingId": "b1", "guideId": "g1", "links": [], "source": null },
+        { "id": "d1-2", "time": "14:00", "endTime": "16:40", "timezone": null,
+          "title": "KTX 타고 부산으로", "place": "서울역 → 부산역", "address": null,
+          "detail": "열차 안에서 저녁 식당 정하기", "option": null, "candidates": [],
+          "bookingId": "b1", "guideId": null, "links": [], "source": "14시 KTX로 부산 출발" },
+        { "id": "d1-3", "time": "16:50", "endTime": "17:40", "timezone": null,
+          "title": "지하철로 해운대 숙소 가기", "place": "부산역 → 해운대역", "address": null,
+          "detail": "1호선 → 서면 환승 → 2호선. 약 50분", "option": null, "candidates": [],
+          "bookingId": null, "guideId": "g2", "links": [], "source": null },
+        { "id": "d1-4", "time": "17:40", "endTime": "18:00", "timezone": null,
+          "title": "숙소 체크인, 짐 풀기", "place": "해운대 바다뷰 호텔", "address": null,
+          "detail": null, "option": null, "candidates": [],
+          "bookingId": "b2", "guideId": null, "links": [], "source": null },
+        { "id": "d1-5", "time": "18:00", "endTime": "18:35", "timezone": null,
+          "title": "해운대 해변 산책", "place": "해운대 해수욕장", "address": null,
+          "detail": "해 지는 시간 17:20쯤. 바람이 차니 겉옷", "option": null, "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d1-6", "time": "18:40", "endTime": "19:40", "timezone": null,
+          "title": "저녁", "place": "해운대", "address": null,
+          "detail": null, "option": null,
+          "candidates": [
+            { "name": "해운대 암소갈비", "note": "예약 권장" },
+            { "name": "해운대 돼지국밥", "note": "예약 없이" }
+          ],
+          "bookingId": "b3", "guideId": null, "links": [], "source": "저녁은 갈비나 국밥" },
+        { "id": "d1-7", "time": "19:50", "endTime": "20:30", "timezone": null,
+          "title": "더베이101 야경", "place": "더베이101", "address": null,
+          "detail": "마린시티 빌딩 야경 사진", "option": null, "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d1-8", "time": "20:30", "endTime": "20:50", "timezone": null,
+          "title": "택시로 광안리 이동", "place": "더베이101 → 광안리", "address": null,
+          "detail": "약 15분, 1만 원 안팎", "option": null, "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d1-9", "time": "20:50", "endTime": "22:00", "timezone": null,
+          "title": "광안대교 야경과 카페", "place": "광안리 해수욕장", "address": null,
+          "detail": "광안대교 조명은 자정까지", "option": null, "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d1-10", "time": "22:00", "endTime": "22:30", "timezone": null,
+          "title": "택시로 숙소 복귀", "place": "광안리 → 해운대", "address": null,
+          "detail": null, "option": null, "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d1-11", "time": "23:30", "endTime": null, "timezone": null,
+          "title": "취침. 내일 7시 기상", "place": "해운대 바다뷰 호텔", "address": null,
+          "detail": "휴대폰과 보조배터리 충전", "option": null, "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "해변열차 또는 감천문화마을, 서울로",
+      "destinationId": "busan",
+      "options": [
+        { "id": "a", "title": "A안. 해변열차와 해동용궁사", "condition": "맑으면" },
+        { "id": "b", "title": "B안. 감천문화마을과 자갈치시장", "condition": "비 오거나 바람이 세면" }
+      ],
+      "items": [
+        { "id": "d2-1", "time": "07:00", "endTime": null, "timezone": null,
+          "title": "기상, 짐 싸기", "place": "해운대 바다뷰 호텔", "address": null,
+          "detail": "날씨 보고 A안·B안 고르기", "option": null, "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-2", "time": "07:40", "endTime": "08:30", "timezone": null,
+          "title": "아침 복국", "place": "해운대 시장", "address": null,
+          "detail": null, "option": null, "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-3", "time": "08:50", "endTime": "09:10", "timezone": null,
+          "title": "체크아웃, 짐 맡기기", "place": "해운대 바다뷰 호텔", "address": null,
+          "detail": "짐은 프런트에 맡기고 14시 전에 찾기", "option": null, "candidates": [],
+          "bookingId": "b2", "guideId": null, "links": [], "source": null },
+        { "id": "d2-a1", "time": "09:30", "endTime": "10:00", "timezone": null,
+          "title": "해변열차 타기", "place": "미포정거장 → 청사포정거장", "address": null,
+          "detail": "바다 쪽 창가 자리", "option": "a", "candidates": [],
+          "bookingId": "b4", "guideId": "g3", "links": [], "source": "해변열차 타기" },
+        { "id": "d2-a2", "time": "10:00", "endTime": "10:40", "timezone": null,
+          "title": "청사포 다릿돌전망대", "place": "청사포", "address": null,
+          "detail": null, "option": "a", "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-a3", "time": "10:50", "endTime": "12:00", "timezone": null,
+          "title": "해동용궁사", "place": "해동용궁사", "address": null,
+          "detail": "택시 약 20분. 계단이 많음", "option": "a", "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-a4", "time": "12:10", "endTime": "13:10", "timezone": null,
+          "title": "점심 기장 멸치국수", "place": "기장", "address": null,
+          "detail": null, "option": "a", "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-a5", "time": "13:20", "endTime": "14:00", "timezone": null,
+          "title": "숙소에서 짐 찾기", "place": "해운대 바다뷰 호텔", "address": null,
+          "detail": null, "option": "a", "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-a6", "time": "14:00", "endTime": "15:00", "timezone": null,
+          "title": "지하철로 부산역", "place": "해운대역 → 부산역", "address": null,
+          "detail": "2호선 → 서면 환승 → 1호선", "option": "a", "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-b1", "time": "09:20", "endTime": "09:40", "timezone": null,
+          "title": "짐 들고 지하철 타기", "place": "해운대역", "address": null,
+          "detail": "짐은 부산역 물품보관함에 넣는다", "option": "b", "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-b2", "time": "10:30", "endTime": "10:50", "timezone": null,
+          "title": "부산역 물품보관함에 짐 넣기", "place": "부산역", "address": null,
+          "detail": null, "option": "b", "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-b3", "time": "11:10", "endTime": "12:30", "timezone": null,
+          "title": "감천문화마을", "place": "감천문화마을", "address": null,
+          "detail": "택시 약 20분. 안내센터에서 지도 받기", "option": "b", "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-b4", "time": "12:50", "endTime": "13:50", "timezone": null,
+          "title": "자갈치시장 점심", "place": "자갈치시장", "address": null,
+          "detail": "회 또는 꼼장어", "option": "b", "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-b5", "time": "14:00", "endTime": "15:00", "timezone": null,
+          "title": "국제시장과 BIFF 광장", "place": "남포동", "address": null,
+          "detail": "씨앗호떡", "option": "b", "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-4", "time": "15:20", "endTime": "15:50", "timezone": null,
+          "title": "부산역 어묵 기념품 사기", "place": "부산역", "address": null,
+          "detail": null, "option": null, "candidates": [],
+          "bookingId": null, "guideId": null, "links": [], "source": null },
+        { "id": "d2-5", "time": "16:00", "endTime": "18:40", "timezone": null,
+          "title": "KTX 타고 서울로", "place": "부산역 → 서울역", "address": null,
+          "detail": null, "option": null, "candidates": [],
+          "bookingId": "b5", "guideId": "g1", "links": [], "source": "16시 KTX로 서울 복귀" }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "id": "g1",
+      "title": "KTX 타기",
+      "when": "역에 도착하면",
+      "date": null,
+      "links": [{ "title": "코레일 예매", "url": "https://www.letskorail.com/" }],
+      "steps": [
+        { "id": "g1-s1", "title": "코레일톡에서 승차권 열기", "detail": "앱 → 승차권 확인. 열차 번호, 호차, 좌석을 본다", "sign": null, "links": [] },
+        { "id": "g1-s2", "title": "전광판에서 타는 곳 확인", "detail": "열차 번호 옆의 타는 곳 번호를 본다. 출발 10분 전에 뜬다", "sign": "타는 곳", "links": [] },
+        { "id": "g1-s3", "title": "호차 번호 앞에서 기다리기", "detail": "승강장 바닥과 기둥에 호차 번호가 있다", "sign": null, "links": [] }
+      ]
+    },
+    {
+      "id": "g2",
+      "title": "부산역 → 해운대 숙소",
+      "when": "부산역 도착 직후",
+      "date": "2026-12-16",
+      "links": [],
+      "steps": [
+        { "id": "g2-s1", "title": "지하철 1호선 부산역으로 내려가기", "detail": "역 광장 왼쪽 계단. 교통카드 그대로 쓸 수 있다", "sign": "도시철도 1호선", "links": [] },
+        { "id": "g2-s2", "title": "노포 방면 타기", "detail": "서면까지 7정거장, 약 15분", "sign": "노포 방면", "links": [] },
+        { "id": "g2-s3", "title": "서면에서 2호선으로 갈아타기", "detail": "장산 방면. 환승 통로 약 5분", "sign": "2호선 장산 방면", "links": [] },
+        { "id": "g2-s4", "title": "해운대역에서 내리기", "detail": "서면에서 약 25분. 5번 출구로 나가 바다 쪽으로 걷기", "sign": "해운대 5번 출구", "links": [] }
+      ]
+    },
+    {
+      "id": "g3",
+      "title": "해변열차 표 사고 타기",
+      "when": "A안을 고른 날 아침",
+      "date": "2026-12-17",
+      "links": [{ "title": "블루라인파크", "url": "https://www.bluelinepark.com/" }],
+      "steps": [
+        { "id": "g3-s1", "title": "미포정거장으로 걷기", "detail": "해운대 해변 동쪽 끝. 숙소에서 약 15분", "sign": "미포정거장", "links": [] },
+        { "id": "g3-s2", "title": "표 사기", "detail": "홈페이지에서 미리 샀으면 QR, 아니면 매표소에서 1회권 7,000원", "sign": null, "links": [] },
+        { "id": "g3-s3", "title": "청사포정거장에서 내리기", "detail": "약 30분. 내려서 다릿돌전망대로 걷기", "sign": "청사포정거장", "links": [] }
+      ]
+    }
+  ],
+  "checklist": [
+    { "id": "c1", "group": "준비물", "title": "신분증", "note": null, "due": null, "done": false },
+    { "id": "c2", "group": "준비물", "title": "휴대폰 충전기와 보조배터리", "note": null, "due": null, "done": false },
+    { "id": "c3", "group": "준비물", "title": "두꺼운 겉옷과 목도리", "note": "바닷바람이 차다", "due": null, "done": false },
+    { "id": "c4", "group": "준비물", "title": "접이식 우산", "note": "B안이면 필요", "due": null, "done": false },
+    { "id": "c5", "group": "출발 전 할 일", "title": "코레일톡 앱 설치와 로그인", "note": null, "due": "2026-12-16", "done": false },
+    { "id": "c6", "group": "출발 전 할 일", "title": "교통카드 잔액 확인", "note": "1만 원 이상", "due": "2026-12-16", "done": false },
+    { "id": "c7", "group": "출발 전 할 일", "title": "내일 부산 날씨 보기", "note": "A안·B안 정하기", "due": "2026-12-16", "done": false },
+    { "id": "c8", "group": "현지에서 할 일", "title": "부산 어묵 사기", "note": "부산역에서", "due": "2026-12-17", "done": false }
+  ],
+  "notes": [
+    { "title": "교통비", "text": "KTX 왕복 1인 119,600원. 지하철·택시는 하루 2만 원 안팎" },
+    { "title": "테스트용 계획", "text": "앱의 알림, 지금 할 일, A안·B안, 살 것 기한을 시험하려고 만든 가짜 계획이다" }
+  ],
+  "review": [
+    { "ref": "b3", "question": "첫날 저녁은 갈비와 국밥 중 어디로 갈까요?" },
+    { "ref": "d2-a3", "question": "해동용궁사에서 기장까지 택시로 갈지 버스로 갈지 정했나요?" }
+  ]
+}

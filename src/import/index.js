@@ -1,5 +1,5 @@
 // 가져오기의 입구. 다른 부분(화면, 저장, 알림)은 이 파일의 함수만 쓴다.
-// 나중에 다른 입력(공유받기, 다른 형식)을 더할 때도 여기서 readTripText로 모은다.
+// 다른 입력(다른 앱의 열기·공유: inbox.js, receive.js)도 여기의 readTripText로 모은다.
 import { extractJson } from './extract.js'
 import { validateTrip } from './validate.js'
 import { buildRepairPrompt } from './repairPrompt.js'
