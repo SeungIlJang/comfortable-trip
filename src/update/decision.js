@@ -32,6 +32,25 @@ export function updateNote({ status, error, percent }) {
   return ''
 }
 
+// 어느 화면에서든 위에 띄우는 안내. 빈 글이면 보일 것이 없다
+//   downloading: 받는 동안 작은 띠(화면은 그대로 쓸 수 있다)
+//   applying: 곧 앱이 다시 열리므로 화면을 덮고 기다리게 한다
+export function updateMessage({ status, percent }) {
+  if (status === 'downloading') {
+    const known = Number.isFinite(percent) && percent >= 0 && percent <= 100
+    return known ? `새 버전을 받는 중이에요 ${Math.round(percent)}%` : '새 버전을 받는 중이에요'
+  }
+  if (status === 'applying') return '업데이트 중이에요'
+  return ''
+}
+
+// 업데이트 안내에 함께 보이는 버전: "버전 1a2b3c4d → 5e6f7a8b". 새 버전을 모르면 빈 글
+export function updateVersions({ version, next }) {
+  if (!next) return ''
+  const short = value => String(value).slice(0, 8)
+  return version ? `버전 ${short(version)} → ${short(next)}` : `새 버전 ${short(next)}`
+}
+
 // "버전 1a2b3c4d · 12월 16일 14:05 빌드 · 앱 0.1.0"
 export function versionLabel({ version, built, native }) {
   if (!version) return ''

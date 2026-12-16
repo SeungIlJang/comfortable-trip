@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { currentTrip } from './store/trips.js'
 import { toast, runToastAction } from './store/toast.js'
 import Icon from './components/Icon.vue'
+import UpdateBanner from './components/UpdateBanner.vue'
 
 const route = useRoute()
 const showTabs = computed(() => Boolean(route.meta.tabs && currentTrip.value))
@@ -28,6 +29,7 @@ const TABS = [
       </li>
     </ul>
   </nav>
+  <UpdateBanner />
   <div v-if="toast.text" class="toast" role="status" aria-live="polite">
     <Icon :name="toast.icon" />
     <span>{{ toast.text }}</span>

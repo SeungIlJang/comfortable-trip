@@ -70,5 +70,6 @@ npx cap sync
 홈 화면에 있으면 바로, 아니면 다음 실행 때 적용한다(`src/update/`). 받기만 하고 보내는 것은 없다. 업데이트 플러그인의 통계 전송은
 `capacitor.config.ts`의 `statsUrl: ''`로 껐고 `autoUpdate: false`라 플러그인이 스스로 서버에 묻지도 않는다.
 
+- 화면 안내(`src/components/UpdateBanner.vue`): 받는 동안 위쪽에 작은 띠("새 버전을 받는 중이에요 42%", 버전 a → b), 홈에서 바로 적용할 때는 화면을 덮는 "업데이트 중이에요"를 1.5초 보여 준 뒤 다시 연다. 다른 화면에 있었으면 "다음에 앱을 열 때 적용돼요" 토스트만 띄운다. 개발 서버에서는 콘솔에서 `__update.status = 'applying'`으로 띄워 볼 수 있다.
 - 게시: `.github/workflows/deploy.yml`이 사이트를 GitHub Pages에 올리면서 앱용 번들(`dist-app`)을 `ota/`에 함께 올린다.
 - 플러그인을 더하거나 빼는 등 앱 셸이 바뀌면 `package.json`의 `liveUpdate.nativeApi`를 올린다. 값이 다른 앱은 새 번들을 받지 않고 스토어 업데이트를 기다린다.
