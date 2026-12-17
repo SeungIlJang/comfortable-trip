@@ -246,3 +246,25 @@ test('예약 종류에 따라 사다·예약하다를 가른다', async () => {
   assert.equal(top.label, '예약하러 가기')
   assert.match(top.detail, /예약해야 해요$/)
 })
+
+test('현장에서 하기로 한 것은 할 일에서 빠지고 돈은 남은 쪽에 남는다', async () => {
+  const { purchaseLabels, buyBadge, PURCHASE_ORDER } = await import('../src/trip/labels.js')
+  const doc = jeju()
+  const before = buyList(doc, '2026-12-01')
+  const target = before.left[0].booking
+  const leftBefore = JSON.stringify(totals(doc))
+  target.purchase.status = 'onsite'
+  assert.equal(validateTrip(JSON.parse(JSON.stringify(doc))).doc.bookings.find(b => b.id === target.id).purchase.status, 'onsite')
+
+  const state = buyState(target, '2026-12-01')
+  assert.equal(state.key, 'onsite')
+  const after = buyList(doc, '2026-12-01')
+  assert.equal(after.left.length, before.left.length - 1)
+  assert.ok(after.bought.some(row => row.booking.id === target.id))
+  assert.equal(JSON.stringify(totals(doc)), leftBefore)
+
+  assert.deepEqual(PURCHASE_ORDER, ['done', 'todo', 'onsite', 'unknown'])
+  assert.equal(purchaseLabels('restaurant').onsite, '예약 없이 가요')
+  assert.equal(purchaseLabels('ticket').onsite, '현장에서 사요')
+  assert.equal(buyBadge({ type: 'restaurant', purchase: {} }, state).text, '예약 없이 가요')
+})

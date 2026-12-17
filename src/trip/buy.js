@@ -4,7 +4,8 @@ import { daysBetween, instantToZoned } from '../time/zoned.js'
 export const SOON_DAYS = 3
 
 // 예약 하나의 구매 상태
-//   done     샀어요
+//   done     샀어요·예약했어요
+//   onsite   미리 하지 않고 현장에서(예약 없이 가요, 현장에서 사요). 더 할 일이 없다
 //   overdue  기한이 지났어요
 //   today    오늘까지
 //   soon     3일 안
@@ -13,6 +14,7 @@ export const SOON_DAYS = 3
 export function buyState(booking, today) {
   const status = booking.purchase.status
   if (status === 'done') return { key: 'done', daysLeft: null }
+  if (status === 'onsite') return { key: 'onsite', daysLeft: null }
   const deadline = booking.purchase.deadline
   if (!deadline) return { key: 'nodate', daysLeft: null }
   const daysLeft = daysBetween(today, deadline)
@@ -21,6 +23,10 @@ export function buyState(booking, today) {
   if (daysLeft <= SOON_DAYS) return { key: 'soon', daysLeft }
   return { key: 'later', daysLeft }
 }
+
+// 더 할 일이 없는 것: 샀거나 예약했거나, 현장에서 하기로 한 것
+export const isSettled = state => state.key === 'done' || state.key === 'onsite'
+export const purchaseSettled = booking => booking.purchase.status === 'done' || booking.purchase.status === 'onsite'
 
 export const isUrgent = state => state.key === 'overdue' || state.key === 'today' || state.key === 'soon'
 
@@ -32,10 +38,10 @@ export function buyList(doc, now) {
   const today = homeToday(doc, now)
   const rows = doc.bookings.map((booking, index) => ({ booking, state: buyState(booking, today), index }))
   const useDate = row => row.booking.start?.date ?? '9999-12-31'
-  const left = rows.filter(row => row.state.key !== 'done').sort((a, b) =>
+  const left = rows.filter(row => !isSettled(row.state)).sort((a, b) =>
     (a.booking.purchase.deadline ?? '9999-12-31').localeCompare(b.booking.purchase.deadline ?? '9999-12-31') ||
     useDate(a).localeCompare(useDate(b)) || a.index - b.index)
-  const bought = rows.filter(row => row.state.key === 'done').sort((a, b) => useDate(a).localeCompare(useDate(b)) || a.index - b.index)
+  const bought = rows.filter(row => isSettled(row.state)).sort((a, b) => useDate(a).localeCompare(useDate(b)) || a.index - b.index)
   return { left, bought, today }
 }
 
@@ -46,7 +52,7 @@ export function nextToBuy(doc, now, boughtId) {
 }
 
 // 통화별 합계. 1인 금액은 인원을 곱하고, 인원을 모르면 1인 금액 그대로 더하고 perPersonUnknown을 표시한다.
-// 범위 금액(amountMax)은 min~max로 더한다
+// 범위 금액(amountMax)은 min~max로 더한다. 현장에서 하기로 한 것은 아직 내지 않은 돈이라 남은 쪽에 더한다
 export function totals(doc) {
   const travelers = doc.trip.travelers
   const byCurrency = new Map()

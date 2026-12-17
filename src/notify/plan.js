@@ -130,7 +130,7 @@ function tripEntries(record, notify, prefix) {
   if (notify.buy.on) {
     const byDeadline = new Map()
     for (const booking of doc.bookings) {
-      if (booking.purchase.status === 'done' || !booking.purchase.deadline) continue
+      if (booking.purchase.status === 'done' || booking.purchase.status === 'onsite' || !booking.purchase.deadline) continue
       const list = byDeadline.get(booking.purchase.deadline) ?? []
       list.push(booking)
       byDeadline.set(booking.purchase.deadline, list)
@@ -236,7 +236,7 @@ function tripEntries(record, notify, prefix) {
       const lines = []
       // 안 정한 예약은 "샀다"보다 "어디로"가 먼저. 표·탈것은 "샀다", 숙소·식당·렌터카·체험은 "예약했다"(trip/labels.js)
       if (bookingUndecided(booking)) lines.push('아직 어디로 할지 안 정했어요')
-      else if (booking.purchase.status !== 'done') lines.push(`아직 ${buyWords(booking.type).marked} 표시하지 않았어요`)
+      else if (booking.purchase.status !== 'done' && booking.purchase.status !== 'onsite') lines.push(`아직 ${buyWords(booking.type).marked} 표시하지 않았어요`)
       if (booking.start.place) lines.push(`${MOVE.has(booking.type) || FLIGHT.has(booking.type) ? '타는 곳' : '장소'}: ${booking.start.place}`)
       if (booking.confirmation) lines.push(`예약번호 ${booking.confirmation}`)
       const title = `${booking.start.time} ${booking.title}${lead ? ` · ${lead >= 60 && lead % 60 === 0 ? `${lead / 60}시간` : `${lead}분`} 전` : ''}`

@@ -10,7 +10,7 @@ import LinkList from '../components/LinkList.vue'
 import { currentTrip, setPurchaseStatus, setConfirmation, setMemo, decideBooking } from '../store/trips.js'
 import { now } from '../time/clock.js'
 import { buyState, homeToday, nextToBuy } from '../trip/buy.js'
-import { buyBadge, buyWords, purchaseLabels, zoneName, START_LABEL, END_LABEL } from '../trip/labels.js'
+import { buyBadge, buyWords, purchaseLabels, PURCHASE_ORDER, zoneName, START_LABEL, END_LABEL } from '../trip/labels.js'
 import { BOOKING_TYPE_ICONS, BOOKING_TYPE_LABELS, dateLabel, priceLabel } from '../utils/format.js'
 import { showToast } from '../store/toast.js'
 import { josa } from '../import/messages.js'
@@ -27,6 +27,7 @@ const statusLabels = computed(() => purchaseLabels(booking.value?.type))
 const guide = computed(() => booking.value?.guideId ? doc.value.guides.find(entry => entry.id === booking.value.guideId) : null)
 const usedBy = computed(() => doc.value.days.flatMap(day => day.items.filter(item => item.bookingId === booking.value?.id).map(item => ({ day, item }))))
 const bought = computed(() => booking.value?.purchase.status === 'done')
+const onsite = computed(() => booking.value?.purchase.status === 'onsite')
 const after = computed(() => (bought.value ? nextToBuy(doc.value, now.value, booking.value.id) : null))
 const hasBuyInfo = computed(() => Boolean(booking.value && (booking.value.purchase.deadline || booking.value.purchase.where || booking.value.purchase.url)))
 const showPicker = computed(() => booking.value && (booking.value.decided === false || booking.value.candidates.length > 0))
@@ -96,11 +97,15 @@ const endLabel = point => point ? [point.place, point.date ? dateLabel(point.dat
         <h2 class="section-title" style="flex:1"><Icon name="ticket" />{{ words.ask }}</h2>
         <span class="status" :class="badge.tone"><Icon :name="badge.icon" :size="18" />{{ badge.text }}</span>
       </div>
-      <div class="segmented" role="group" aria-label="진행 상태">
-        <button v-for="status in ['done', 'todo', 'unknown']" :key="status" type="button" :aria-pressed="booking.purchase.status === status ? 'true' : 'false'" @click="setStatus(status)">
+      <div class="segmented four" role="group" aria-label="진행 상태">
+        <button v-for="status in PURCHASE_ORDER" :key="status" type="button" :aria-pressed="booking.purchase.status === status ? 'true' : 'false'" @click="setStatus(status)">
           <Icon v-if="booking.purchase.status === status" name="check" :size="20" />{{ statusLabels[status] }}
         </button>
       </div>
+      <p v-if="onsite" class="notice info small" role="status">
+        <Icon name="walk" />
+        <span>{{ words.onsiteNote }}</span>
+      </p>
       <template v-if="bought">
         <p class="notice done small" role="status">
           <Icon name="circle-check" />

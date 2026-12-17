@@ -12,7 +12,8 @@ import { addDays, daysBetween, isValidTimeZone, zonedToInstant } from '../time/z
 
 export const SUPPORTED_VERSION = 1
 export const BOOKING_TYPES = ['flight', 'lodging', 'car', 'ferry', 'train', 'bus', 'pass', 'ticket', 'activity', 'restaurant', 'other']
-export const PURCHASE_STATUSES = ['todo', 'done', 'unknown']
+// onsite: 미리 사거나 예약하지 않고 현장에서 한다(예약 없이 가는 식당, 현장 구매 입장권). 더 할 일이 없는 상태
+export const PURCHASE_STATUSES = ['todo', 'done', 'onsite', 'unknown']
 export const PRICE_PER = ['person', 'total']
 export const CHECK_GROUPS = ['준비물', '출발 전 할 일', '예약·구매', '현지에서 할 일']
 export const ID_PATTERN = /^[a-z0-9-]+$/

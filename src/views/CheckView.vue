@@ -91,7 +91,7 @@ const gapGroups = computed(() => {
   return [...groups.values()]
 })
 // 샀다고 표시한 예약에는 구매 기한을 묻지 않는다
-const shown = gap => !(gap.field.join('.') === 'purchase.deadline' && targetOf(gap)?.purchase?.status === 'done')
+const shown = gap => !(gap.field.join('.') === 'purchase.deadline' && ['done', 'onsite'].includes(targetOf(gap)?.purchase?.status))
 const filledCount = computed(() => gaps.filter(gap => valueOf(gap) !== null && valueOf(gap) !== 'unknown').length)
 function setReview(question, done) {
   if (done) reviewDone.value.add(question.key)
@@ -101,6 +101,7 @@ function setReview(question, done) {
 const statusOptions = gap => [
   { value: 'done', label: buyWords(gap.bookingType).done, icon: 'circle-check' },
   { value: 'todo', label: '아직', icon: 'circle-dashed' },
+  { value: 'onsite', label: buyWords(gap.bookingType).onsite, icon: 'walk' },
   { value: 'unknown', label: '모름', icon: 'question-mark' }
 ]
 
@@ -265,7 +266,7 @@ function again() {
           <span class="label">{{ gap.label }}</span>
           <input v-if="gap.kind === 'date'" class="input" type="date" :value="valueOf(gap) ?? ''" @change="update(gap, $event.target.value)">
           <input v-else-if="gap.kind === 'time'" class="input" type="time" :value="valueOf(gap) ?? ''" @change="update(gap, $event.target.value)">
-          <div v-else class="segmented" role="group" :aria-label="gap.label">
+          <div v-else class="segmented four" role="group" :aria-label="gap.label">
             <button v-for="option in statusOptions(gap)" :key="option.value" type="button" :aria-pressed="valueOf(gap) === option.value" @click="update(gap, option.value)"><Icon :name="option.icon" :size="18" />{{ option.label }}</button>
           </div>
         </div></template>
@@ -289,7 +290,7 @@ function again() {
           <span class="label">{{ gap.label }}</span>
           <input v-if="gap.kind === 'date'" class="input" type="date" :value="valueOf(gap) ?? ''" @change="update(gap, $event.target.value)">
           <input v-else-if="gap.kind === 'time'" class="input" type="time" :value="valueOf(gap) ?? ''" @change="update(gap, $event.target.value)">
-          <div v-else class="segmented" role="group" :aria-label="gap.label">
+          <div v-else class="segmented four" role="group" :aria-label="gap.label">
             <button v-for="option in statusOptions(gap)" :key="option.value" type="button" :aria-pressed="valueOf(gap) === option.value" @click="update(gap, option.value)"><Icon :name="option.icon" :size="18" />{{ option.label }}</button>
           </div>
         </div></template>

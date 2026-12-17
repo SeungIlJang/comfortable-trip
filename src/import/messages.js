@@ -18,7 +18,7 @@ export const FIELDS = {
 }
 
 const KIND_NAMES = { booking: '예약', guide: '가이드', destination: '도시', item: '일정', step: '단계', check: '체크리스트 항목' }
-export const STATUS_NAMES = { todo: '사야 함(todo)', done: '샀음(done)', unknown: '모름(unknown)' }
+export const STATUS_NAMES = { todo: '사야 함(todo)', done: '샀음(done)', onsite: '현장에서(onsite)', unknown: '모름(unknown)' }
 
 // 받침이 있으면 first, 없으면 second ("시각이", "날짜가")
 export function josa(word, first, second) {

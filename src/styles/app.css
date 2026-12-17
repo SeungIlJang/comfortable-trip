@@ -195,6 +195,11 @@ textarea.input { min-height: 200px; resize: vertical; font-family: ui-monospace,
   cursor: pointer;
 }
 .segmented button:first-child { border-left: none; }
+/* 고를 것이 넷이면 두 줄로 */
+.segmented.four { flex-wrap: wrap; }
+.segmented.four button { flex: 1 1 50%; }
+.segmented.four button:nth-child(odd) { border-left: none; }
+.segmented.four button:nth-child(n+3) { border-top: var(--border) solid var(--line-strong); }
 .segmented button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 
 /* 접는 목록 */

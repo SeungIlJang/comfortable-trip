@@ -16,7 +16,7 @@ export function summarize(doc) {
     nights,
     destinations: trip.destinations.map(d => d.name).filter(Boolean),
     bookings: doc.bookings.length,
-    bookingsTodo: doc.bookings.filter(b => b.purchase.status !== 'done').length,
+    bookingsTodo: doc.bookings.filter(b => b.purchase.status !== 'done' && b.purchase.status !== 'onsite').length,
     undecided: doc.bookings.filter(b => !b.decided).length,
     days: doc.days.length,
     items: doc.days.reduce((sum, day) => sum + day.items.length, 0),
@@ -40,7 +40,7 @@ export function findGaps(doc) {
     if (DATED.has(booking.type) && booking.start && !booking.start.date) gaps.push({ ...base, field: ['start', 'date'], kind: 'date', label: booking.type === 'lodging' ? '체크인 날짜' : '출발 날짜' })
     if (TIMED.has(booking.type) && booking.start && !booking.start.time) gaps.push({ ...base, field: ['start', 'time'], kind: 'time', label: '출발 시각' })
     if (booking.purchase.status === 'unknown') gaps.push({ ...base, field: ['purchase', 'status'], kind: 'status', label: buyWords(booking.type).whether, bookingType: booking.type })
-    if (booking.purchase.status !== 'done' && !booking.purchase.deadline) gaps.push({ ...base, field: ['purchase', 'deadline'], kind: 'date', label: buyWords(booking.type).deadline })
+    if (booking.purchase.status !== 'done' && booking.purchase.status !== 'onsite' && !booking.purchase.deadline) gaps.push({ ...base, field: ['purchase', 'deadline'], kind: 'date', label: buyWords(booking.type).deadline })
   }
   return gaps
 }

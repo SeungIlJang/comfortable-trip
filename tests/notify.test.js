@@ -220,3 +220,15 @@ test('optional trip notifications: every item and the evening preview, off by de
   assert.equal(merged.bookings.moveMinutes, 60)
   assert.equal(merged.evening.time, '22:30')
 })
+
+test('현장에서 하기로 한 예약은 기한 알림이 없고, 시작 알림에 "표시하지 않았어요"가 붙지 않는다', () => {
+  const make = status => {
+    const doc = validDoc()
+    for (const booking of doc.bookings) { booking.purchase.status = status; booking.purchase.deadline = '2026-12-10' }
+    return planNotifications([{ id: 't1', doc }], DEFAULT_NOTIFY, new Date('2026-11-20T00:00:00Z'))
+  }
+  const todo = make('todo'), onsite = make('onsite')
+  assert.ok(todo.some(n => n.kind === 'buy'))
+  assert.equal(onsite.filter(n => n.kind === 'buy').length, 0)
+  assert.ok(!onsite.some(n => /표시하지 않았어요/.test(n.body)))
+})

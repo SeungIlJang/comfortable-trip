@@ -151,7 +151,8 @@
     title은 "1일차 숙소"처럼 무엇인지 알 수 있게, provider는 null로 쓴다
   - candidates: 아직 정하지 않았을 때의 후보. [{ "name": "후보 이름", "note": "특징. 없으면 null" }].
     정했으면 빈 배열 []
-  - purchase.status: 계획에 이미 샀다고 적혀 있으면 "done", 사야 한다고 적혀 있으면 "todo",
+  - purchase.status: 계획에 이미 샀다고(예약했다고) 적혀 있으면 "done", 사야(예약해야) 한다고 적혀 있으면 "todo",
+    미리 하지 않고 현장에서 한다고 적혀 있으면(예약 없이 가는 식당, 현장 구매 입장권) "onsite",
     알 수 없으면 "unknown"
   - purchase.deadline: 언제까지 사야 하는지. 계획에 없으면 null
   - price.per: "person"(1인 금액), "total"(전체 금액), 알 수 없으면 null.

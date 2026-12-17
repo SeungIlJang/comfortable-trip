@@ -9,7 +9,7 @@ import { saveBooking, removeEntry, restoreEntry } from '../../store/trips.js'
 import { checkBooking } from '../../trip/edit.js'
 import { BOOKING_TYPES } from '../../import/validate.js'
 import { BOOKING_TYPE_LABELS } from '../../utils/format.js'
-import { buyWords, purchaseLabels, START_LABEL, END_LABEL, zoneName, tripZones } from '../../trip/labels.js'
+import { buyWords, purchaseLabels, PURCHASE_ORDER, START_LABEL, END_LABEL, zoneName, tripZones } from '../../trip/labels.js'
 import { showToast } from '../../store/toast.js'
 import { useEditor, copy } from './useEditor.js'
 
@@ -134,8 +134,8 @@ async function remove() {
         <h2>예약·구매</h2>
         <div class="field">
           <span id="status-label" class="label">{{ buyWords(form.type).ask }}</span>
-          <div class="segmented" role="group" aria-labelledby="status-label">
-            <button v-for="status in ['done', 'todo', 'unknown']" :key="status" type="button" :aria-pressed="form.purchase.status === status ? 'true' : 'false'" @click="form.purchase.status = status">
+          <div class="segmented four" role="group" aria-labelledby="status-label">
+            <button v-for="status in PURCHASE_ORDER" :key="status" type="button" :aria-pressed="form.purchase.status === status ? 'true' : 'false'" @click="form.purchase.status = status">
               <Icon v-if="form.purchase.status === status" name="check" :size="20" />{{ purchaseLabels(form.type)[status] }}
             </button>
           </div>

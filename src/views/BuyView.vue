@@ -92,10 +92,10 @@ const when = booking => booking.start?.date ? `${dateLabel(booking.start.date)}$
       <ul class="tap-list">
         <li v-for="row in list.bought" :key="row.booking.id" class="buy-done">
           <RouterLink class="tap-row" :to="`/buy/${row.booking.id}`">
-            <Icon class="lead" name="circle-check" style="color:var(--done)" />
+            <Icon class="lead" :name="row.state.key === 'onsite' ? 'walk' : 'circle-check'" style="color:var(--done)" />
             <span class="main">
               <b class="title">{{ row.booking.title }}</b>
-              <span class="small muted">{{ when(row.booking) }}{{ row.booking.confirmation ? ` · 예약번호 ${row.booking.confirmation}` : '' }}</span>
+              <span class="small muted">{{ when(row.booking) }}{{ row.state.key === 'onsite' ? ` · ${buyWords(row.booking.type).onsite}` : row.booking.confirmation ? ` · 예약번호 ${row.booking.confirmation}` : '' }}</span>
             </span>
             <Icon class="end" name="chevron-right" />
           </RouterLink>
