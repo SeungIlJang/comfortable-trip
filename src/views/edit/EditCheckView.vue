@@ -35,7 +35,7 @@ async function remove() {
 <template>
   <main v-if="isNew || original" class="page has-actions">
     <div class="top-bar">
-      <button type="button" class="icon-button" aria-label="고치지 않고 돌아가기" @click="back()"><Icon name="x" /></button>
+      <button type="button" class="icon-button" aria-label="고치지 않고 뒤로" @click="back()"><Icon name="arrow-left" /></button>
     </div>
     <h1>{{ isNew ? '체크리스트 항목 넣기' : '체크리스트 항목 고치기' }}</h1>
 

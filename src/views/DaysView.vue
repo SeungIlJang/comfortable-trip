@@ -4,6 +4,7 @@
 import { computed, onMounted, nextTick, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import Icon from '../components/Icon.vue'
+import BackButton from '../components/BackButton.vue'
 import { currentTrip, chooseOption } from '../store/trips.js'
 import { now } from '../time/clock.js'
 import { phaseOf, todayOf, chosenOption, optionLanes, activeItems, dayTimezone, itemTimezone, destinationOf } from '../trip/timeline.js'
@@ -49,6 +50,7 @@ onMounted(async () => {
 
 <template>
   <main class="page">
+    <div class="top-bar"><BackButton /></div>
     <header class="page-head">
       <h1>일정</h1>
       <p>시각은 그곳의 현지 시각이에요.</p>

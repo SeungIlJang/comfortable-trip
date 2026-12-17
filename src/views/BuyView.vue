@@ -2,6 +2,7 @@
 // 예약·구매: 정해야 할 것 → 아직 안 한 것(기한 가까운 순) → 끝낸 것. "샀어요"·"예약했어요"는 한 번 누르면 되고 되돌릴 수 있다.
 import { computed } from 'vue'
 import Icon from '../components/Icon.vue'
+import BackButton from '../components/BackButton.vue'
 import { currentTrip, setPurchaseStatus } from '../store/trips.js'
 import { now } from '../time/clock.js'
 import { buyList, totals } from '../trip/buy.js'
@@ -34,6 +35,7 @@ const when = booking => booking.start?.date ? `${dateLabel(booking.start.date)}$
 
 <template>
   <main class="page">
+    <div class="top-bar"><BackButton /></div>
     <header class="page-head">
       <h1>예약·구매</h1>
       <p>아직 안 한 것이 위에, 기한이 가까운 순서로 있어요.</p>

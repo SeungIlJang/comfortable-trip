@@ -72,7 +72,7 @@ function close() {
 <template>
   <main v-if="guide && guide.steps.length" class="page no-tabs has-actions">
     <div class="top-bar">
-      <button type="button" class="icon-button" aria-label="닫기" @click="close"><Icon name="x" /></button>
+      <button type="button" class="icon-button" aria-label="뒤로" @click="close"><Icon name="arrow-left" /></button>
       <span class="label" aria-live="polite">{{ progress.count }} / {{ progress.total }} 했어요</span>
     </div>
     <div class="meter" aria-hidden="true"><span :style="{ width: `${percent}%` }" /></div>

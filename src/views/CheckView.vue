@@ -5,6 +5,7 @@
 import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
+import BackButton from '../components/BackButton.vue'
 import CandidatePicker from '../components/CandidatePicker.vue'
 import { questionKey } from '../trip/questions.js'
 import { draft, clearDraft } from '../store/draft.js'
@@ -153,6 +154,7 @@ function again() {
 <template>
   <!-- 가져올 수 없음 -->
   <main v-if="result && fatal" class="page has-actions">
+    <div class="top-bar"><BackButton to="/import" /></div>
     <div class="page-head">
       <span class="eyebrow">{{ originLabel }}</span>
       <h1>가져오지 못했어요</h1>
@@ -197,6 +199,7 @@ function again() {
 
   <!-- 가져올 수 있음: 확인 -->
   <main v-else-if="ok" class="page has-actions">
+    <div class="top-bar"><BackButton to="/import" /></div>
     <div class="page-head">
       <span class="eyebrow">{{ originLabel }}</span>
       <h1>읽은 내용을 확인하세요</h1>

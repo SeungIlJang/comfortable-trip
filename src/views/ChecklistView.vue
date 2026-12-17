@@ -4,6 +4,7 @@
 import { computed, ref, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
+import BackButton from '../components/BackButton.vue'
 import { currentTrip, setCheckDone, addCheck, removeCheck, restoreCheck } from '../store/trips.js'
 import { groupedChecklist, progress, isEssential, PACKING } from '../trip/checklist.js'
 import { CHECK_GROUPS } from '../import/validate.js'
@@ -64,7 +65,8 @@ onMounted(async () => {
 <template>
   <main class="page">
     <div class="top-bar">
-      <h1>체크리스트</h1>
+      <BackButton />
+      <h1 style="flex:1">체크리스트</h1>
       <button type="button" class="btn compact" :aria-pressed="editing ? 'true' : 'false'" @click="editing = !editing">
         <Icon :name="editing ? 'check' : 'pencil'" :size="20" />{{ editing ? '편집 끝' : '편집' }}
       </button>
