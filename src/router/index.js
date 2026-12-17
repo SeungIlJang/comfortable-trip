@@ -37,7 +37,8 @@ const routes = [
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
-  scrollBehavior: (to, from, saved) => saved ?? { top: 0 }
+  // 일정의 ?date=는 화면이 그 날(고를 것이 있으면 고르는 자리)로 직접 내려가므로 맨 위로 올리지 않는다
+  scrollBehavior: (to, from, saved) => saved ?? (to.path === '/days' && to.query.date ? false : { top: 0 })
 })
 
 // meta.trip: 여행이 있어야 하는 화면. 없으면 홈(처음 안내)으로

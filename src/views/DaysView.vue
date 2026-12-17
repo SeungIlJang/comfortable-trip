@@ -44,7 +44,9 @@ async function choose(day, option) {
 onMounted(async () => {
   if (!openDate.value) return
   await nextTick()
-  document.getElementById(`day-${openDate.value}`)?.scrollIntoView({ block: 'start' })
+  // 골라야 하는 날이면 고르는 자리로 바로 간다. 위쪽의 같은 일정에 가려 고를 것이 없어 보이지 않게
+  const target = document.getElementById(`choose-${openDate.value}`) ?? document.getElementById(`day-${openDate.value}`)
+  target?.scrollIntoView({ block: 'start' })
 })
 </script>
 
@@ -104,7 +106,13 @@ onMounted(async () => {
 
         <!-- 아직 안 고른 날: 나란히 비교 -->
         <template v-if="sharedOnly(day)">
-          <p class="small muted">{{ shownItems(day).length ? '위 일정은 어느 안이든 같아요. ' : '' }}이날은 계획이 {{ day.options.length }}가지예요. 비교해 보고 하나를 골라 주세요.</p>
+          <div :id="`choose-${day.date}`" class="notice warn choose-here">
+            <Icon name="arrows-split" class="icon" />
+            <div class="body">
+              <b>계획을 골라 주세요</b>
+              <span class="small">{{ shownItems(day).length ? '위 일정은 어느 안이든 같아요. ' : '' }}이날은 계획이 {{ day.options.length }}가지예요. 비교해 보고 하나를 골라 주세요.</span>
+            </div>
+          </div>
           <div class="compare" role="group" :aria-label="`${dateLabel(day.date)} 계획 비교`">
             <section v-for="lane in optionLanes(day)" :key="lane.option.id" class="lane">
               <h3>{{ lane.option.title }}</h3>
