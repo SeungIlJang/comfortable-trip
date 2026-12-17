@@ -46,14 +46,14 @@ const clampLong = value => Math.min(480, Math.max(0, Number.parseInt(value, 10) 
     </div>
     <button v-if="!notifySettings.enabled" type="button" class="btn primary block" :disabled="busy" @click="turnOn"><Icon name="bell" />알림 받기</button>
     <button v-else type="button" class="btn block" @click="turnOff">알림 끄기</button>
-    <p class="small muted">알림은 이 기기 안에서만 만들고, 몇 분 늦게 울릴 수 있어요. 내용이 바뀌면(샀어요, 체크, 안 고르기 등) 알림도 바로 다시 맞춰요.</p>
+    <p class="small muted">알림은 이 기기 안에서만 만들고, 몇 분 늦게 울릴 수 있어요. 내용이 바뀌면(샀어요·예약했어요, 체크, 안 고르기 등) 알림도 바로 다시 맞춰요.</p>
   </section>
 
   <section class="card">
     <h2 class="section-title"><Icon name="clock" />알림 시점</h2>
 
     <fieldset class="notify-group">
-      <legend><label class="check-line"><input v-model="notifySettings.buy.on" type="checkbox">구매 기한</label></legend>
+      <legend><label class="check-line"><input v-model="notifySettings.buy.on" type="checkbox">예약·구매 기한</label></legend>
       <div v-for="(slot, index) in notifySettings.buy.slots" :key="`buy-${index}`" class="slot" :class="{ off: !notifySettings.buy.on }">
         <label class="check-line"><input v-model="slot.on" type="checkbox" :disabled="!notifySettings.buy.on"><span class="sr-only">이 시점 켜기</span></label>
         <span>기한</span>
@@ -129,7 +129,7 @@ const clampLong = value => Math.min(480, Math.max(0, Number.parseInt(value, 10) 
         <input class="input mini" type="number" min="0" max="480" step="10" :value="notifySettings.bookings.otherMinutes" aria-label="식당·체험·입장권 몇 분 전" @change="notifySettings.bookings.otherMinutes = clampLong($event.target.value)">
         <span>분 전</span>
       </div>
-      <p class="small muted">타는 곳과 예약번호를 함께 알려요. 아직 안 샀으면 맨 앞에 적어요. 고르지 않은 안의 예약은 알리지 않아요.</p>
+      <p class="small muted">타는 곳과 예약번호를 함께 알려요. 아직 안 샀거나 예약하지 않았으면 맨 앞에 적어요. 고르지 않은 안의 예약은 알리지 않아요.</p>
     </fieldset>
 
     <fieldset class="notify-group">

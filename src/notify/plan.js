@@ -21,6 +21,7 @@ import { tripBounds, phaseOf, dayTimezone, activeItems, needsChoice, itemTimezon
 import { itemUndecided, bookingUndecided } from '../trip/decide.js'
 import { packingLeft, packingMessage, isEssential, PACKING, TASKS } from '../trip/checklist.js'
 import { dateLabel } from '../utils/format.js'
+import { buyWords } from '../trip/labels.js'
 
 export const LIMIT = 60
 
@@ -141,8 +142,8 @@ function tripEntries(record, notify, prefix) {
         const when = slot.daysBefore === 0 ? '오늘까지' : `${dateLabel(deadline)}까지 · ${slot.daysBefore}일 남음`
         const body = bookings.length === 1
           ? `${bookings[0].title}: ${when}`
-          : `살 것 ${bookings.length}개(${names(bookings, booking => booking.title)}): ${when}`
-        add(`buy|${deadline}|${slot.daysBefore}`, 'buy', at, '구매 기한', body, bookings.length === 1 ? `/buy/${bookings[0].id}` : '/buy')
+          : `예약·구매 ${bookings.length}개(${names(bookings, booking => booking.title)}): ${when}`
+        add(`buy|${deadline}|${slot.daysBefore}`, 'buy', at, bookings.length === 1 ? buyWords(bookings[0].type).deadline : '예약·구매 기한', body, bookings.length === 1 ? `/buy/${bookings[0].id}` : '/buy')
       }
     }
   }
@@ -233,9 +234,9 @@ function tripEntries(record, notify, prefix) {
       const start = lead === null ? null : pointAt(booking.start, booking)
       if (!start || !activeBooking(booking)) continue
       const lines = []
-      // 안 정한 예약은 "샀다"보다 "어디로"가 먼저. 표·탈것은 "샀다", 식당·체험 등은 "예약했다"
+      // 안 정한 예약은 "샀다"보다 "어디로"가 먼저. 표·탈것은 "샀다", 숙소·식당·렌터카·체험은 "예약했다"(trip/labels.js)
       if (bookingUndecided(booking)) lines.push('아직 어디로 할지 안 정했어요')
-      else if (booking.purchase.status !== 'done') lines.push(`아직 ${FLIGHT.has(booking.type) || MOVE.has(booking.type) || booking.type === 'ticket' ? '샀다고' : '예약했다고'} 표시하지 않았어요`)
+      else if (booking.purchase.status !== 'done') lines.push(`아직 ${buyWords(booking.type).marked} 표시하지 않았어요`)
       if (booking.start.place) lines.push(`${MOVE.has(booking.type) || FLIGHT.has(booking.type) ? '타는 곳' : '장소'}: ${booking.start.place}`)
       if (booking.confirmation) lines.push(`예약번호 ${booking.confirmation}`)
       const title = `${booking.start.time} ${booking.title}${lead ? ` · ${lead >= 60 && lead % 60 === 0 ? `${lead / 60}시간` : `${lead}분`} 전` : ''}`

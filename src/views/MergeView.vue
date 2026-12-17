@@ -1,6 +1,6 @@
 <script setup>
 // 다시 가져오기: 지금 여행과 새 파일을 비교해 바뀐 것을 먼저 보여 주고, 둘 다 고친 곳은 어느 쪽을 쓸지 묻는다.
-// 산 것·체크·예약번호·메모 등 앱에서 적은 것은 새 파일이 그 칸을 바꾸지 않았으면 그대로 둔다.
+// 샀어요·예약했어요 표시, 체크·예약번호·메모 등 앱에서 적은 것은 새 파일이 그 칸을 바꾸지 않았으면 그대로 둔다.
 import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
@@ -108,7 +108,7 @@ async function addSeparately() {
     <template v-if="!target">
       <div class="page-head">
         <h1>이미 있는 여행과 같은 여행인가요?</h1>
-        <p>이름이나 날짜가 비슷한 여행이 있어요. 같은 여행이면 바뀐 것만 반영하고, 산 것·체크·메모는 그대로 둬요.</p>
+        <p>이름이나 날짜가 비슷한 여행이 있어요. 같은 여행이면 바뀐 것만 반영하고, 샀어요·예약했어요 표시, 체크·메모는 그대로 둬요.</p>
       </div>
       <section class="card">
         <div class="choices">
@@ -131,7 +131,7 @@ async function addSeparately() {
         <span class="eyebrow">{{ target.doc.trip.title }}</span>
         <h1>{{ nothingChanged ? '바뀐 것이 없어요' : '바뀐 것 확인' }}</h1>
         <p v-if="nothingChanged">새 파일이 지금 여행과 같아요. 앱에서 적은 것도 그대로예요.</p>
-        <p v-else>반영하기 전에 무엇이 바뀌는지 확인하세요. 산 것·체크·예약번호·메모처럼 앱에서 적은 것은 새 파일이 바꾸지 않았으면 그대로 둬요.</p>
+        <p v-else>반영하기 전에 무엇이 바뀌는지 확인하세요. 샀어요·예약했어요 표시, 체크·예약번호·메모처럼 앱에서 적은 것은 새 파일이 바꾸지 않았으면 그대로 둬요.</p>
       </div>
 
       <div v-if="!nothingChanged" class="stats tight">

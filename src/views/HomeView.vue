@@ -37,7 +37,7 @@ function loadExample() {
     <section class="card empty">
       <img :src="`${BASE}assets/empty-trip.svg`" alt="" width="132" height="132">
       <h1>여행 계획을 한곳에서 확인해요</h1>
-      <p class="muted">AI와 짠 여행 계획을 가져오면 언제 떠나는지, 무엇을 사야 하는지, 도착하면 뭘 할지 정리해서 보여 드려요.</p>
+      <p class="muted">AI와 짠 여행 계획을 가져오면 언제 떠나는지, 무엇을 사고 예약해야 하는지, 도착하면 뭘 할지 정리해서 보여 드려요.</p>
     </section>
     <section class="card">
       <h2>이렇게 써요</h2>

@@ -29,7 +29,7 @@ function later() {
 <template>
   <section v-if="!notifySettings.asked && !notifySettings.enabled && examples.length" class="card" aria-labelledby="notify-card-title">
     <h2 id="notify-card-title" class="section-title"><Icon name="bell" />잊지 않게 알려 드릴까요?</h2>
-    <p class="small">살 것의 기한, 안 챙긴 준비물, 출발일과 여행 중 아침 첫 일정을 알려 드려요. 이 여행이라면 이렇게 와요.</p>
+    <p class="small">예약·구매 기한, 안 챙긴 준비물, 출발일과 여행 중 아침 첫 일정을 알려 드려요. 이 여행이라면 이렇게 와요.</p>
     <ul class="tap-list">
       <li v-for="entry in examples" :key="entry.id" style="padding:8px 0">
         <span class="label">{{ whenLabel(entry.at) }}</span>

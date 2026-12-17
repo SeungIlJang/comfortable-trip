@@ -10,7 +10,7 @@ const route = useRoute()
 const showTabs = computed(() => Boolean(route.meta.tabs && currentTrip.value))
 const TABS = [
   { to: '/', icon: 'home', label: '홈' },
-  { to: '/buy', icon: 'ticket', label: '살 것' },
+  { to: '/buy', icon: 'ticket', label: '예약·구매' },
   { to: '/days', icon: 'calendar', label: '일정' },
   { to: '/checklist', icon: 'checklist', label: '체크리스트' }
 ]

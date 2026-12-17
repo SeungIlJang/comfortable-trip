@@ -1,6 +1,7 @@
 // 확인 화면에 쓰는 것: 무엇을 읽었는지 요약, 비어 있는 중요한 값(날짜·시각·구매 기한) 모으기, review 질문과 원문 연결.
 
 import { daysBetween } from '../time/zoned.js'
+import { buyWords } from '../trip/labels.js'
 
 const TIMED = new Set(['flight', 'train', 'bus', 'ferry'])
 const DATED = new Set(['flight', 'train', 'bus', 'ferry', 'lodging', 'car'])
@@ -38,8 +39,8 @@ export function findGaps(doc) {
     const base = { ref: booking.id, title: booking.title }
     if (DATED.has(booking.type) && booking.start && !booking.start.date) gaps.push({ ...base, field: ['start', 'date'], kind: 'date', label: booking.type === 'lodging' ? '체크인 날짜' : '출발 날짜' })
     if (TIMED.has(booking.type) && booking.start && !booking.start.time) gaps.push({ ...base, field: ['start', 'time'], kind: 'time', label: '출발 시각' })
-    if (booking.purchase.status === 'unknown') gaps.push({ ...base, field: ['purchase', 'status'], kind: 'status', label: '샀는지' })
-    if (booking.purchase.status !== 'done' && !booking.purchase.deadline) gaps.push({ ...base, field: ['purchase', 'deadline'], kind: 'date', label: '구매 기한' })
+    if (booking.purchase.status === 'unknown') gaps.push({ ...base, field: ['purchase', 'status'], kind: 'status', label: buyWords(booking.type).whether, bookingType: booking.type })
+    if (booking.purchase.status !== 'done' && !booking.purchase.deadline) gaps.push({ ...base, field: ['purchase', 'deadline'], kind: 'date', label: buyWords(booking.type).deadline })
   }
   return gaps
 }

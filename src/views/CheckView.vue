@@ -18,6 +18,7 @@ import {
 import { copyText } from '../utils/clipboard.js'
 import { josa } from '../import/messages.js'
 import { dateLabel, periodLabel, BOOKING_TYPE_ICONS } from '../utils/format.js'
+import { buyWords } from '../trip/labels.js'
 
 const router = useRouter()
 const result = draft.result
@@ -97,8 +98,8 @@ function setReview(question, done) {
   else reviewDone.value.delete(question.key)
 }
 
-const STATUS_OPTIONS = [
-  { value: 'done', label: '샀어요', icon: 'circle-check' },
+const statusOptions = gap => [
+  { value: 'done', label: buyWords(gap.bookingType).done, icon: 'circle-check' },
   { value: 'todo', label: '아직', icon: 'circle-dashed' },
   { value: 'unknown', label: '모름', icon: 'question-mark' }
 ]
@@ -207,7 +208,7 @@ function again() {
       <p class="muted"><Icon name="calendar" :size="18" /> {{ periodLabel(summary.startDate, summary.endDate) }}</p>
       <p v-if="summary.destinations.length" class="muted"><Icon name="map-pin" :size="18" /> {{ summary.destinations.join(' → ') }}</p>
       <div class="stats">
-        <div class="stat"><span class="label">예약·티켓</span><b>{{ summary.bookings }}건</b><span class="small muted">안 산 것 {{ summary.bookingsTodo }}건<template v-if="summary.undecided"> · 미정 {{ summary.undecided }}건</template></span></div>
+        <div class="stat"><span class="label">예약·티켓</span><b>{{ summary.bookings }}건</b><span class="small muted">안 한 것 {{ summary.bookingsTodo }}건<template v-if="summary.undecided"> · 미정 {{ summary.undecided }}건</template></span></div>
         <div class="stat"><span class="label">일정</span><b>{{ summary.days }}일</b><span class="small muted">일정 {{ summary.items }}개</span></div>
         <div class="stat"><span class="label">가이드</span><b>{{ summary.guides }}개</b><span class="small muted">{{ summary.steps }}단계</span></div>
         <div class="stat"><span class="label">체크리스트</span><b>{{ summary.checklist }}개</b><span class="small muted">완료 {{ summary.checklistDone }}개</span></div>
@@ -265,7 +266,7 @@ function again() {
           <input v-if="gap.kind === 'date'" class="input" type="date" :value="valueOf(gap) ?? ''" @change="update(gap, $event.target.value)">
           <input v-else-if="gap.kind === 'time'" class="input" type="time" :value="valueOf(gap) ?? ''" @change="update(gap, $event.target.value)">
           <div v-else class="segmented" role="group" :aria-label="gap.label">
-            <button v-for="option in STATUS_OPTIONS" :key="option.value" type="button" :aria-pressed="valueOf(gap) === option.value" @click="update(gap, option.value)"><Icon :name="option.icon" :size="18" />{{ option.label }}</button>
+            <button v-for="option in statusOptions(gap)" :key="option.value" type="button" :aria-pressed="valueOf(gap) === option.value" @click="update(gap, option.value)"><Icon :name="option.icon" :size="18" />{{ option.label }}</button>
           </div>
         </div></template>
         <CandidatePicker v-if="question.pick" :candidates="question.target.entry.candidates" :current="pickedOf(question)" later @choose="pick(question, $event)" />
@@ -281,7 +282,7 @@ function again() {
     <!-- 질문에 없는 빈 값 -->
     <section v-if="gapGroups.length" id="gaps" class="section" aria-labelledby="gaps-title">
       <h2 id="gaps-title" class="section-title"><Icon name="calendar-event" />비어 있는 중요한 값 ({{ filledCount }} / {{ gaps.length }} 채움)</h2>
-      <p class="small muted">날짜, 시각, 구매 기한이 있어야 알림과 D-day가 맞게 나와요. 모르면 비워 둬도 돼요.</p>
+      <p class="small muted">날짜, 시각, 기한이 있어야 알림과 D-day가 맞게 나와요. 모르면 비워 둬도 돼요.</p>
       <div v-for="group in gapGroups" :key="group.ref" class="card">
         <h3>{{ group.title }}</h3>
         <template v-for="gap in group.gaps" :key="gap.field.join('.')"><div v-if="shown(gap)" class="field">
@@ -289,7 +290,7 @@ function again() {
           <input v-if="gap.kind === 'date'" class="input" type="date" :value="valueOf(gap) ?? ''" @change="update(gap, $event.target.value)">
           <input v-else-if="gap.kind === 'time'" class="input" type="time" :value="valueOf(gap) ?? ''" @change="update(gap, $event.target.value)">
           <div v-else class="segmented" role="group" :aria-label="gap.label">
-            <button v-for="option in STATUS_OPTIONS" :key="option.value" type="button" :aria-pressed="valueOf(gap) === option.value" @click="update(gap, option.value)"><Icon :name="option.icon" :size="18" />{{ option.label }}</button>
+            <button v-for="option in statusOptions(gap)" :key="option.value" type="button" :aria-pressed="valueOf(gap) === option.value" @click="update(gap, option.value)"><Icon :name="option.icon" :size="18" />{{ option.label }}</button>
           </div>
         </div></template>
       </div>

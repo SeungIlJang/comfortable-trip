@@ -69,7 +69,7 @@ async function copyPrompt() {
     <div v-if="into" class="page-head">
       <span class="eyebrow">{{ into.doc.trip.title }}</span>
       <h1>고친 계획 다시 가져오기</h1>
-      <p>AI가 고쳐 준 파일이나 글을 가져오면, 지금 여행과 비교해서 바뀐 것을 먼저 보여 드려요. 산 것·체크·메모는 그대로 둬요.</p>
+      <p>AI가 고쳐 준 파일이나 글을 가져오면, 지금 여행과 비교해서 바뀐 것을 먼저 보여 드려요. 샀어요·예약했어요 표시, 체크·메모는 그대로 둬요.</p>
     </div>
     <div v-else class="page-head">
       <h1>여행 가져오기</h1>

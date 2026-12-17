@@ -227,3 +227,22 @@ test('AI questions stay open until a candidate is picked or they are marked done
   assert.equal(questionKey({ ref: 'b1', question: 'x' }), 'b1')
   assert.equal(homeSummary({ doc, state: { chosenOptions: {}, reviewDone: ['d2-a3'] } }, kst('2026-12-01', '10:00')).undecided.filter(entry => entry.kind === 'question').length, 1)
 })
+
+test('예약 종류에 따라 사다·예약하다를 가른다', async () => {
+  const { buyWords, buyBadge, purchaseLabels } = await import('../src/trip/labels.js')
+  assert.equal(buyWords('train').done, '샀어요')
+  assert.equal(buyWords('restaurant').done, '예약했어요')
+  assert.equal(buyWords('lodging').act, '예약하기')
+  assert.equal(buyWords('other').go, '보러 가기')
+  assert.equal(purchaseLabels('car').done, '예약했어요')
+  assert.equal(buyBadge({ type: 'restaurant', purchase: { status: 'todo' } }, { key: 'none' }).text, '아직 예약 안 했어요')
+  const doc = readTripText(readFileSync(new URL('./fixtures/busan-test-2026-12-16.trip.json', import.meta.url), 'utf8')).doc
+  const restaurant = doc.bookings.find(booking => booking.type === 'restaurant')
+  restaurant.decided = true
+  restaurant.provider = '해운대 돼지국밥'
+  for (const booking of doc.bookings) if (booking !== restaurant) booking.purchase.status = 'done'
+  const top = homeSummary({ id: 't', doc, state: {} }, Date.parse('2026-12-15T09:00+09:00')).top
+  assert.equal(top.title, '첫날 저녁 식당 예약하기')
+  assert.equal(top.label, '예약하러 가기')
+  assert.match(top.detail, /예약해야 해요$/)
+})

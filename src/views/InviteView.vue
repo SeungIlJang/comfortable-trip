@@ -97,9 +97,9 @@ const syncNow = () => run(async () => {
       <template v-else-if="!shared">
         <section class="card">
           <h2 class="section-title"><Icon name="users" />일행과 같은 일정을 봐요</h2>
-          <p>초대받은 사람은 이 여행을 그대로 받아요. 누가 일정을 고치거나 "샀어요"를 누르면 모두의 휴대폰에 반영돼요.</p>
+          <p>초대받은 사람은 이 여행을 그대로 받아요. 누가 일정을 고치거나 "샀어요"·"예약했어요"를 누르면 모두의 휴대폰에 반영돼요.</p>
           <ul class="plain-list small">
-            <li><b>같이 보는 것</b>: 일정, 살 것과 샀어요 표시, 예약번호, 메모, 고른 A안·B안, 할 일 체크</li>
+            <li><b>같이 보는 것</b>: 일정, 예약·구매와 끝냈다는 표시, 예약번호, 메모, 고른 A안·B안, 할 일 체크</li>
             <li><b>각자 보는 것</b>: 준비물 체크, 알림 설정</li>
           </ul>
         </section>

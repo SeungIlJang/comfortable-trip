@@ -9,7 +9,7 @@ import { saveBooking, removeEntry, restoreEntry } from '../../store/trips.js'
 import { checkBooking } from '../../trip/edit.js'
 import { BOOKING_TYPES } from '../../import/validate.js'
 import { BOOKING_TYPE_LABELS } from '../../utils/format.js'
-import { PURCHASE_LABELS, START_LABEL, END_LABEL, zoneName, tripZones } from '../../trip/labels.js'
+import { buyWords, purchaseLabels, START_LABEL, END_LABEL, zoneName, tripZones } from '../../trip/labels.js'
 import { showToast } from '../../store/toast.js'
 import { useEditor, copy } from './useEditor.js'
 
@@ -131,17 +131,17 @@ async function remove() {
       </fieldset>
 
       <section class="card">
-        <h2>사기</h2>
+        <h2>예약·구매</h2>
         <div class="field">
-          <span id="status-label" class="label">샀나요?</span>
+          <span id="status-label" class="label">{{ buyWords(form.type).ask }}</span>
           <div class="segmented" role="group" aria-labelledby="status-label">
             <button v-for="status in ['done', 'todo', 'unknown']" :key="status" type="button" :aria-pressed="form.purchase.status === status ? 'true' : 'false'" @click="form.purchase.status = status">
-              <Icon v-if="form.purchase.status === status" name="check" :size="20" />{{ PURCHASE_LABELS[status] }}
+              <Icon v-if="form.purchase.status === status" name="check" :size="20" />{{ purchaseLabels(form.type)[status] }}
             </button>
           </div>
         </div>
         <div class="field" data-field="purchase.deadline">
-          <label class="label" for="deadline">언제까지 사야 하나요 (없어도 돼요)</label>
+          <label class="label" for="deadline">{{ buyWords(form.type).when }} (없어도 돼요)</label>
           <input id="deadline" v-model="form.purchase.deadline" class="input" type="date" :aria-invalid="invalid('purchase.deadline')">
           <FieldError :text="errors['purchase.deadline']" />
         </div>
@@ -212,6 +212,6 @@ async function remove() {
     </div>
   </main>
   <main v-else class="page">
-    <section class="card empty"><h1>이 예약을 찾을 수 없어요</h1><RouterLink class="btn" to="/buy">살 것으로</RouterLink></section>
+    <section class="card empty"><h1>이 예약을 찾을 수 없어요</h1><RouterLink class="btn" to="/buy">예약·구매로</RouterLink></section>
   </main>
 </template>

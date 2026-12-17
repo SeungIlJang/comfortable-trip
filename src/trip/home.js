@@ -3,6 +3,7 @@ import { phaseOf, daysUntilStart, todayOf, needsChoice, activeItems, tripBounds 
 import { nowView } from './now.js'
 import { prepTimes } from '../notify/plan.js'
 import { buyList, isUrgent } from './buy.js'
+import { buyWords } from './labels.js'
 import { prepDue, packingLeft, packingMessage, progress, isEssential } from './checklist.js'
 import { undecidedList } from './decide.js'
 import { openQuestions } from './questions.js'
@@ -46,19 +47,20 @@ function beforeAction({ days, buy, prep, undecided, packingLeft: packing }) {
   if (overdue.length) {
     return {
       kind: 'buy-overdue', tone: 'danger', icon: 'alert-triangle',
-      title: overdue.length === 1 ? `${overdue[0].booking.title} 구매 기한이 지났어요` : `구매 기한이 지난 것 ${overdue.length}개`,
-      detail: overdue.length === 1 ? '지금 살 수 있는지 확인해 주세요' : names(overdue, row => row.booking.title),
-      to: overdue.length === 1 ? `/buy/${overdue[0].booking.id}` : '/buy', label: '살 것 보기'
+      title: overdue.length === 1 ? `${overdue[0].booking.title} ${buyWords(overdue[0].booking.type).deadline}이 지났어요` : `기한이 지난 예약·구매 ${overdue.length}개`,
+      detail: overdue.length === 1 ? `지금 ${buyWords(overdue[0].booking.type).can} 확인해 주세요` : names(overdue, row => row.booking.title),
+      to: overdue.length === 1 ? `/buy/${overdue[0].booking.id}` : '/buy', label: '예약·구매 보기'
     }
   }
   const urgent = buy.left.filter(row => isUrgent(row.state))
   if (urgent.length) {
     const row = urgent[0]
+    const words = buyWords(row.booking.type)
     return {
       kind: 'buy-soon', tone: 'todo', icon: 'clock',
-      title: `${row.booking.title} 사기`,
-      detail: row.state.daysLeft === 0 ? '오늘까지 사야 해요' : `${row.state.daysLeft}일 안에 사야 해요`,
-      to: `/buy/${row.booking.id}`, label: '사러 가기'
+      title: `${row.booking.title} ${words.act}`,
+      detail: row.state.daysLeft === 0 ? `오늘까지 ${words.must}` : `${row.state.daysLeft}일 안에 ${words.must}`,
+      to: `/buy/${row.booking.id}`, label: words.go
     }
   }
   if (undecided.length && days <= DECIDE_SOON_DAYS) return decideAction(undecided)
@@ -76,11 +78,12 @@ function beforeAction({ days, buy, prep, undecided, packingLeft: packing }) {
   }
   if (buy.left.length) {
     const row = buy.left[0]
+    const words = buyWords(row.booking.type)
     return {
       kind: 'buy', tone: 'todo', icon: 'ticket',
-      title: buy.left.length === 1 ? `${row.booking.title} 사기` : `살 것 ${buy.left.length}개가 남았어요`,
-      detail: row.booking.purchase.status === 'unknown' ? `${row.booking.title}: 샀는지 아직 몰라요` : names(buy.left, entry => entry.booking.title),
-      to: buy.left.length === 1 ? `/buy/${row.booking.id}` : '/buy', label: '살 것 보기'
+      title: buy.left.length === 1 ? `${row.booking.title} ${words.act}` : `예약·구매 ${buy.left.length}개가 남았어요`,
+      detail: row.booking.purchase.status === 'unknown' ? `${row.booking.title}: ${words.whether} 아직 몰라요` : names(buy.left, entry => entry.booking.title),
+      to: buy.left.length === 1 ? `/buy/${row.booking.id}` : '/buy', label: buy.left.length === 1 ? words.go : '예약·구매 보기'
     }
   }
   if (undecided.length) return decideAction(undecided)
@@ -90,7 +93,7 @@ function beforeAction({ days, buy, prep, undecided, packingLeft: packing }) {
       title: '준비물을 챙겨요', detail: packingMessage(packing), to: '/checklist?show=left', label: '체크리스트 보기'
     }
   }
-  return { kind: 'ready', tone: 'done', icon: 'circle-check', title: '준비가 다 됐어요', detail: '살 것과 준비물을 모두 챙겼어요', to: '/days', label: '일정 보기' }
+  return { kind: 'ready', tone: 'done', icon: 'circle-check', title: '준비가 다 됐어요', detail: '예약·구매와 준비물을 모두 챙겼어요', to: '/days', label: '일정 보기' }
 }
 
 function decideAction(undecided) {

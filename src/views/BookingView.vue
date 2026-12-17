@@ -1,5 +1,5 @@
 <script setup>
-// 예약 하나: 정하기(후보), 샀는지, 어디서·얼마, 예약번호·메모, 사는 방법 가이드, 이 예약을 쓰는 일정
+// 예약 하나: 정하기(후보), 샀는지·예약했는지(종류에 따라 말이 다르다), 어디서·얼마, 예약번호·메모, 사는 방법 가이드, 이 예약을 쓰는 일정
 // "샀어요"로 바꾸면 같은 카드가 다음 할 일로 바뀐다: 예약번호 적기 → 다음 살 것(없으면 체크리스트)
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -10,7 +10,7 @@ import LinkList from '../components/LinkList.vue'
 import { currentTrip, setPurchaseStatus, setConfirmation, setMemo, decideBooking } from '../store/trips.js'
 import { now } from '../time/clock.js'
 import { buyState, homeToday, nextToBuy } from '../trip/buy.js'
-import { buyBadge, PURCHASE_LABELS, zoneName, START_LABEL, END_LABEL } from '../trip/labels.js'
+import { buyBadge, buyWords, purchaseLabels, zoneName, START_LABEL, END_LABEL } from '../trip/labels.js'
 import { BOOKING_TYPE_ICONS, BOOKING_TYPE_LABELS, dateLabel, priceLabel } from '../utils/format.js'
 import { showToast } from '../store/toast.js'
 import { josa } from '../import/messages.js'
@@ -22,6 +22,8 @@ const doc = computed(() => record.value.doc)
 const booking = computed(() => doc.value.bookings.find(entry => entry.id === route.params.id) ?? null)
 const state = computed(() => booking.value && buyState(booking.value, homeToday(doc.value, now.value)))
 const badge = computed(() => booking.value && buyBadge(booking.value, state.value))
+const words = computed(() => buyWords(booking.value?.type))
+const statusLabels = computed(() => purchaseLabels(booking.value?.type))
 const guide = computed(() => booking.value?.guideId ? doc.value.guides.find(entry => entry.id === booking.value.guideId) : null)
 const usedBy = computed(() => doc.value.days.flatMap(day => day.items.filter(item => item.bookingId === booking.value?.id).map(item => ({ day, item }))))
 const bought = computed(() => booking.value?.purchase.status === 'done')
@@ -47,7 +49,7 @@ async function setStatus(status) {
   const tripId = record.value.id
   const id = booking.value.id
   await setPurchaseStatus(tripId, id, status)
-  showToast(`${josa(`'${PURCHASE_LABELS[status]}'`, '으로', '로')} 바꿨어요`, 'check', { label: '되돌리기', run: () => setPurchaseStatus(tripId, id, before) })
+  showToast(`${josa(`'${statusLabels.value[status]}'`, '으로', '로')} 바꿨어요`, 'check', { label: '되돌리기', run: () => setPurchaseStatus(tripId, id, before) })
 }
 
 async function saveConfirmation() {
@@ -91,25 +93,25 @@ const endLabel = point => point ? [point.place, point.date ? dateLabel(point.dat
 
     <section class="card">
       <div class="row-with-action">
-        <h2 class="section-title" style="flex:1"><Icon name="ticket" />샀나요?</h2>
+        <h2 class="section-title" style="flex:1"><Icon name="ticket" />{{ words.ask }}</h2>
         <span class="status" :class="badge.tone"><Icon :name="badge.icon" :size="18" />{{ badge.text }}</span>
       </div>
-      <div class="segmented" role="group" aria-label="구매 상태">
+      <div class="segmented" role="group" aria-label="진행 상태">
         <button v-for="status in ['done', 'todo', 'unknown']" :key="status" type="button" :aria-pressed="booking.purchase.status === status ? 'true' : 'false'" @click="setStatus(status)">
-          <Icon v-if="booking.purchase.status === status" name="check" :size="20" />{{ PURCHASE_LABELS[status] }}
+          <Icon v-if="booking.purchase.status === status" name="check" :size="20" />{{ statusLabels[status] }}
         </button>
       </div>
       <template v-if="bought">
         <p class="notice done small" role="status">
           <Icon name="circle-check" />
-          <span>{{ booking.confirmation ? '샀어요. 예약번호도 적어 뒀어요.' : '샀어요. 예약번호를 받았으면 적어 두세요. 현장에서 바로 보여 줄 수 있어요.' }}</span>
+          <span>{{ booking.confirmation ? `${words.done} 예약번호도 적어 뒀어요.` : `${words.done} 예약번호를 받았으면 적어 두세요. 현장에서 바로 보여 줄 수 있어요.` }}</span>
         </p>
         <div class="field">
           <label class="label" for="confirmation">예약번호</label>
           <input id="confirmation" v-model="confirmation" class="input" type="text" maxlength="60" autocomplete="off" placeholder="없으면 비워 두세요" @change="saveConfirmation" @blur="saveConfirmation">
         </div>
         <div v-if="after.next" class="next-step">
-          <h3 class="small muted">다음 살 것 · {{ after.leftCount }}개 남았어요</h3>
+          <h3 class="small muted">다음 예약·구매 · {{ after.leftCount }}개 남았어요</h3>
           <RouterLink class="tap-row next-row" replace :to="`/buy/${after.next.booking.id}`">
             <Icon class="lead" :name="BOOKING_TYPE_ICONS[after.next.booking.type]" />
             <span class="main">
@@ -122,7 +124,7 @@ const endLabel = point => point ? [point.place, point.date ? dateLabel(point.dat
           </RouterLink>
         </div>
         <div v-else class="next-step">
-          <h3 class="small muted">살 것을 모두 샀어요</h3>
+          <h3 class="small muted">예약·구매를 모두 끝냈어요</h3>
           <RouterLink class="btn block" to="/checklist"><Icon name="checklist" />체크리스트 보기</RouterLink>
         </div>
         <dl v-if="booking.price" class="facts">
@@ -194,7 +196,7 @@ const endLabel = point => point ? [point.place, point.date ? dateLabel(point.dat
     <section class="card empty">
       <h1>이 항목을 찾을 수 없어요</h1>
       <p class="muted">지워졌거나 다른 여행의 항목이에요.</p>
-      <RouterLink class="btn" to="/buy">살 것으로</RouterLink>
+      <RouterLink class="btn" to="/buy">예약·구매로</RouterLink>
     </section>
   </main>
 </template>

@@ -19,7 +19,7 @@ const home = computed(() => homeSummary(record.value, now.value, notifySettings)
 const top = computed(() => home.value.top)
 
 const TOP_EYEBROW = {
-  'buy-overdue': '기한이 지났어요', 'buy-soon': '먼저 사야 해요', decide: '먼저 정해야 해요', prep: '출발 준비', buy: '살 것',
+  'buy-overdue': '기한이 지났어요', 'buy-soon': '기한이 다가와요', decide: '먼저 정해야 해요', prep: '출발 준비', buy: '예약·구매',
   packing: '준비물', ready: '준비 끝', 'choose-today': '오늘 계획', 'day-done': '오늘', after: '다녀온 여행'
 }
 const eyebrow = computed(() => top.value.eyebrow ?? TOP_EYEBROW[top.value.kind] ?? '')
@@ -123,12 +123,12 @@ const whenText = entry => [entry.date ? dateLabel(entry.date) : entry.kind === '
 
       <RouterLink class="card" to="/buy" style="text-decoration:none;color:inherit">
         <div class="row-with-action">
-          <h2 class="section-title" style="flex:1"><Icon name="ticket" />살 것</h2>
+          <h2 class="section-title" style="flex:1"><Icon name="ticket" />예약·구매</h2>
           <Icon name="chevron-right" />
         </div>
-        <p v-if="!home.buy.left.length"><span class="status done"><Icon name="circle-check" :size="18" />모두 샀어요</span></p>
+        <p v-if="!home.buy.left.length"><span class="status done"><Icon name="circle-check" :size="18" />모두 끝냈어요</span></p>
         <template v-else>
-          <p><b>{{ home.buy.left.length }}개</b> 남았어요 <span class="muted">· 산 것 {{ home.buy.bought.length }}개</span></p>
+          <p><b>{{ home.buy.left.length }}개</b> 남았어요 <span class="muted">· 끝낸 것 {{ home.buy.bought.length }}개</span></p>
           <p v-if="overdue || soon" class="small">
             <span v-if="overdue" class="status danger"><Icon name="alert-triangle" :size="18" />기한 지남 {{ overdue }}</span>
             <span v-if="soon" class="status todo" style="margin-left:6px"><Icon name="clock" :size="18" />3일 안 {{ soon }}</span>
@@ -188,14 +188,14 @@ const whenText = entry => [entry.date ? dateLabel(entry.date) : entry.kind === '
         </ul>
       </section>
       <RouterLink v-if="home.buy.left.length" class="card" to="/buy" style="text-decoration:none;color:inherit">
-        <p><Icon name="ticket" :size="20" /> 아직 안 산 것 <b>{{ home.buy.left.length }}개</b></p>
+        <p><Icon name="ticket" :size="20" /> 아직 안 한 예약·구매 <b>{{ home.buy.left.length }}개</b></p>
       </RouterLink>
     </template>
 
     <!-- 다녀온 뒤 -->
     <template v-else>
       <section class="card quiet">
-        <p>{{ periodLabel(doc.trip.startDate, doc.trip.endDate) }} 여행 기록은 그대로 남아 있어요. 일정·살 것·체크리스트를 언제든 다시 볼 수 있어요.</p>
+        <p>{{ periodLabel(doc.trip.startDate, doc.trip.endDate) }} 여행 기록은 그대로 남아 있어요. 일정·예약·구매·체크리스트를 언제든 다시 볼 수 있어요.</p>
       </section>
     </template>
 

@@ -75,7 +75,7 @@ async function remove() {
 
     <section class="card">
       <h2 class="section-title"><Icon name="sparkles" />AI로 계획 고치기</h2>
-      <p class="small">일정을 크게 바꾸거나 날짜를 옮길 때는 AI에게 맡기는 게 편해요. 앱에서 적은 것(산 것·체크·메모)은 그대로 남아요.</p>
+      <p class="small">일정을 크게 바꾸거나 날짜를 옮길 때는 AI에게 맡기는 게 편해요. 앱에서 적은 것(샀어요·예약했어요 표시, 체크·메모)은 그대로 남아요.</p>
       <ol class="steps-guide">
         <li>
           <div class="section">
