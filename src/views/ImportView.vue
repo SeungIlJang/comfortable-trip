@@ -73,15 +73,32 @@ async function copyPrompt() {
     </div>
     <div v-else class="page-head">
       <h1>여행 가져오기</h1>
-      <p>AI가 modu-trip 형식으로 바꿔 준 파일이나 글을 가져와요.</p>
+      <p>여행 계획을 그대로 넣는 것이 아니에요. AI에게 변환 프롬프트를 보내 이 앱이 읽는 형식으로 바꾼 다음 가져와요.</p>
     </div>
 
-    <section class="card">
-      <h2 class="section-title"><Icon name="file-text" />파일로 가져오기</h2>
-      <p class="small muted">trip.json처럼 AI가 만들어 준 파일(.json, .txt, .md)을 골라요.</p>
-      <input ref="fileInput" class="sr-only" type="file" :accept="ACCEPTED_FILES" @change="onFile">
-      <button type="button" class="btn primary large block" @click="fileInput.click()"><Icon name="upload" />파일 고르기</button>
-      <p v-if="fileError" class="notice danger small" role="alert">{{ fileError }}</p>
+    <section v-if="!into" class="card">
+      <h2 class="section-title"><Icon name="list-check" />이 순서로 해요</h2>
+      <ol class="steps-guide">
+        <li>
+          <div class="main">
+            <b>여행 계획이 있는 AI 대화를 열어요</b>
+            <p class="small muted">챗GPT, 제미나이, 클로드처럼 계획을 같이 짠 AI예요. 계획이 메모나 문서에만 있으면 새 대화에 그 내용을 먼저 붙여 넣어요.</p>
+          </div>
+        </li>
+        <li>
+          <div class="main" style="display:flex;flex-direction:column;gap:8px">
+            <b>변환 프롬프트를 복사해 그 대화에 보내요</b>
+            <p class="small muted">아래 버튼으로 복사한 뒤 AI 대화창에 붙여 넣고 보내면, AI가 계획을 이 앱이 읽는 형식(modu-trip)으로 바꿔 줘요.</p>
+            <button type="button" class="btn primary large block" @click="copyPrompt"><Icon name="copy" />변환 프롬프트 복사</button>
+          </div>
+        </li>
+        <li>
+          <div class="main">
+            <b>AI가 준 답을 여기로 가져와요</b>
+            <p class="small muted">답을 통째로 복사해 아래 ‘글로 붙여 넣기’에 넣거나, AI가 파일로 줬으면 ‘파일로 가져오기’에서 골라요.</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="card">
@@ -98,7 +115,15 @@ async function copyPrompt() {
       <p v-if="pasteError" class="notice danger small" role="alert">{{ pasteError }}</p>
     </section>
 
-    <section class="card quiet">
+    <section class="card">
+      <h2 class="section-title"><Icon name="file-text" />파일로 가져오기</h2>
+      <p class="small muted">trip.json처럼 AI가 만들어 준 파일(.json, .txt, .md)을 골라요.</p>
+      <input ref="fileInput" class="sr-only" type="file" :accept="ACCEPTED_FILES" @change="onFile">
+      <button type="button" class="btn large block" @click="fileInput.click()"><Icon name="upload" />파일 고르기</button>
+      <p v-if="fileError" class="notice danger small" role="alert">{{ fileError }}</p>
+    </section>
+
+    <section v-if="into" class="card quiet">
       <h2 class="section-title"><Icon name="help-circle" />아직 변환하지 않았나요?</h2>
       <p class="small">여행 계획을 만든 AI에게 변환 프롬프트를 붙여 넣으면 이 앱이 읽는 형식으로 바꿔 줘요.</p>
       <button type="button" class="btn block" @click="copyPrompt"><Icon name="copy" />변환 프롬프트 복사</button>
