@@ -198,7 +198,7 @@ test('overdue purchases come before everything else before the trip', () => {
 })
 
 test('AI questions stay open until a candidate is picked or they are marked done', () => {
-  const doc = readTripText(readFileSync(new URL('../samples/busan-test-2026-12-16.trip.json', import.meta.url), 'utf8')).doc
+  const doc = readTripText(readFileSync(new URL('./fixtures/busan-test-2026-12-16.trip.json', import.meta.url), 'utf8')).doc
   const [dinner, taxi] = questionList(doc)
   assert.deepEqual([dinner.ref, dinner.pick, dinner.open, dinner.to], ['b3', true, true, '/buy/b3'])
   assert.deepEqual([taxi.ref, taxi.pick, taxi.open, taxi.to], ['d2-a3', false, true, '/days/item/d2-a3'])

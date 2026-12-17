@@ -83,6 +83,7 @@ async function change(tripId, apply, fields = []) {
   for (const field of fields) if (!record.state.edited.includes(field)) record.state.edited.push(field)
   record.state.updatedAt = new Date().toISOString()
   await storage.saveTrip(record)
+  announce(record)
 }
 
 const bookingOf = (doc, id) => doc.bookings.find(booking => booking.id === id)
@@ -248,5 +249,35 @@ export async function replaceTrip(tripId, { doc, base, state }) {
   record.state = { ...emptyState(), ...state, importedAt: new Date().toISOString(), updatedAt: new Date().toISOString() }
   await storage.saveTrip(record)
   selectTrip(tripId)
+  announce(record)
   return record
+}
+
+// ---- 같이 쓰기(src/sync) ----
+// 여행을 고칠 때마다 알린다. 같이 쓰는 여행이면 동기화가 이 알림을 듣고 서버로 올린다.
+const listeners = new Set()
+export const onTripChanged = listener => { listeners.add(listener) }
+function announce(record) {
+  for (const listener of listeners) listener(record)
+}
+
+// 동기화가 바꾼 여행(받아 온 내용, 공유 상태)을 저장한다. 그 사이 지운 여행은 다시 만들지 않는다
+export async function persistTrip(record) {
+  if (tripStore.trips.some(trip => trip.id === record.id)) await storage.saveTrip(record)
+}
+
+// 초대 코드로 받은 여행을 추가한다
+export async function addSharedTrip({ payload, share }) {
+  const now = new Date().toISOString()
+  const record = {
+    id: newTripId(),
+    doc: copy(payload.doc),
+    base: copy(payload.doc),
+    state: { ...emptyState(), memos: copy(payload.state.memos), reviewDone: Object.keys(payload.state.reviewDone), reviewAnswers: copy(payload.state.reviewAnswers), chosenOptions: copy(payload.state.chosenOptions), importedAt: now, updatedAt: now },
+    share
+  }
+  await storage.saveTrip(record)
+  tripStore.trips.push(record)
+  selectTrip(record.id)
+  return tripStore.trips.find(trip => trip.id === record.id)
 }

@@ -1,4 +1,4 @@
-// 여행을 기기에 저장한다. 기기 밖으로 보내는 것은 없다.
+// 여행을 기기에 저장한다. 여기서 기기 밖으로 보내는 것은 없다(같이 쓰는 여행을 맞추는 것은 src/sync).
 //   앱(iOS·Android): @capacitor/filesystem의 Directory.LibraryNoCloud/trips/ 에 여행마다 JSON 파일 하나 + 목록 파일.
 //     iOS는 Library/NoCloud(iCloud 백업에서 빠짐. Documents인 Directory.Data는 백업된다), Android는 앱 파일 폴더(백업은 매니페스트에서 끔).
 //     iOS 웹뷰의 localStorage는 저장 공간이 부족하면 OS가 지울 수 있어 여행 자료에는 쓰지 않는다.

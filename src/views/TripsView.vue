@@ -8,6 +8,7 @@ import { tripGroups } from '../trip/trips.js'
 import { ddayLabel } from '../trip/timeline.js'
 import { periodLabel } from '../utils/format.js'
 import { now } from '../time/clock.js'
+import { isShared } from '../sync/index.js'
 
 const router = useRouter()
 const groups = computed(() => tripGroups(tripStore.trips, now.value))
@@ -46,11 +47,17 @@ function open(row) {
             </span>
             <Icon class="end" name="chevron-right" />
           </button>
+          <RouterLink class="btn compact invite" :to="`/invite/${row.record.id}`"><Icon :name="isShared(row.record) ? 'users' : 'user-plus'" :size="20" />{{ isShared(row.record) ? '같이 쓰는 중 · 초대하기' : '초대하기' }}</RouterLink>
         </li>
       </ul>
     </section>
 
     <RouterLink class="btn primary large block" to="/import"><Icon name="plus" />여행 더 가져오기</RouterLink>
+    <RouterLink class="btn large block" to="/join"><Icon name="key" />초대 코드로 참여</RouterLink>
     <p class="small muted">여행을 지우려면 그 여행을 연 뒤 여행 화면(홈 오른쪽 위 문서 아이콘)에서 지워요.</p>
   </main>
 </template>
+
+<style scoped>
+.invite { margin: 0 0 var(--space-3) calc(24px + var(--space-3)); }
+</style>

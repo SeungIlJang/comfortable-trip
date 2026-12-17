@@ -10,7 +10,7 @@ const NAMES = [
   'train', 'bus', 'car', 'ship', 'map-pin', 'quote', 'pencil', 'refresh', 'list-check', 'route', 'walk', 'tools-kitchen-2',
   'calendar-event', 'sparkles', 'download', 'eye', 'moon', 'sun', 'text-size', 'question-mark', 'luggage', 'flag',
   'arrows-split', 'arrow-back-up', 'square', 'square-check', 'note', 'link', 'cash', 'id', 'world',
-  'share', 'git-merge', 'file-import', 'file-export', 'device-floppy', 'arrow-up', 'arrow-down', 'users'
+  'share', 'git-merge', 'file-import', 'file-export', 'device-floppy', 'arrow-up', 'arrow-down', 'users', 'user-plus', 'key', 'cloud-off', 'lock'
 ]
 
 const dir = new URL('../node_modules/@tabler/icons/icons/outline/', import.meta.url)

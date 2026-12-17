@@ -19,6 +19,9 @@ const routes = [
   { path: '/import/check', component: () => import('../views/CheckView.vue'), beforeEnter: () => (draft.result ? true : '/import') },
   { path: '/import/merge', component: () => import('../views/MergeView.vue'), beforeEnter: () => (draft.pending ? true : '/import') },
   { path: '/trips', component: () => import('../views/TripsView.vue'), meta: { trip: true } },
+  // 같이 쓰기: 초대하기와 초대 코드로 참여. 참여는 여행이 하나도 없을 때도 열린다
+  { path: '/invite/:id', component: () => import('../views/InviteView.vue'), meta: { trip: true } },
+  { path: '/join/:code?', component: () => import('../views/JoinView.vue') },
   { path: '/trip', component: () => import('../views/TripView.vue'), meta: { trip: true } },
   { path: '/edit/trip', component: () => import('../views/edit/EditTripView.vue'), meta: { trip: true } },
   { path: '/edit/booking/:id', component: () => import('../views/edit/EditBookingView.vue'), meta: { trip: true } },

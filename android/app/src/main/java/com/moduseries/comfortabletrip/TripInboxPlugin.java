@@ -43,6 +43,8 @@ public class TripInboxPlugin extends Plugin {
         if (intent == null) return false;
         String action = intent.getAction();
         if (!Intent.ACTION_VIEW.equals(action) && !Intent.ACTION_SEND.equals(action)) return false;
+        // 초대 링크(com.moduseries.comfortabletrip://join)는 파일이 아니다. App 플러그인이 받게 그대로 둔다
+        if (Intent.ACTION_VIEW.equals(action) && (intent.getData() == null || !"content".equals(intent.getData().getScheme()))) return false;
         pending = intent;
         // 같은 인텐트를 두 번 가져오지 않게 액티비티의 인텐트를 평범한 시작으로 바꿔 둔다
         getActivity().setIntent(new Intent(Intent.ACTION_MAIN));

@@ -63,7 +63,7 @@ function loadExample() {
         </li>
       </ol>
     </section>
-    <p class="small muted">여행 정보는 이 기기에만 저장돼요. 서버로 보내지 않고, 가져온 뒤에는 인터넷 없이 쓸 수 있어요.</p>
+    <p class="small muted">여행 정보는 이 기기에 저장돼요. 일행을 초대한 여행만 암호화해서 같이 봐요. 가져온 뒤에는 인터넷 없이 쓸 수 있어요.</p>
     <div class="bottom-actions">
       <div class="inner">
         <RouterLink class="btn primary large block" to="/import"><Icon name="upload" />여행 가져오기</RouterLink>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="robots" content="noindex"/>
+  <meta name="referrer" content="no-referrer"/>
+  <meta name="theme-color" content="#F7F4EC"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'"/>
+  <title>모두의 편안한여행 초대</title>
+  <style>
+    :root{color-scheme:light dark}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F4EC;color:#1B1F27;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;line-height:1.6;word-break:keep-all}
+    main{width:min(440px,100% - 40px);padding:28px 0;text-align:center}
+    h1{margin:10px 0 8px;font-size:24px}
+    p{margin:0 0 20px;font-size:17px;color:#5A6170}
+    p strong{color:inherit}
+    a.button,button.button{display:block;width:100%;margin:0 0 12px;padding:16px;border-radius:14px;border:2px solid #1D3B6E;background:#1D3B6E;color:#fff;font:inherit;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer}
+    a.button.line,button.button.line{background:none;color:#1D3B6E}
+    .code{margin:22px 0 10px;padding:14px;border:2px dashed #9A917F;border-radius:12px;font-size:22px;font-weight:800;letter-spacing:1px;overflow-wrap:anywhere}
+    small{display:block;font-size:15px;color:#5A6170}
+    .web{display:inline-block;margin-top:22px;font-size:16px;color:#1D3B6E}
+    [hidden]{display:none!important}
+    @media (prefers-color-scheme:dark){body{background:#12161C;color:#EEF1F5}p,small{color:#A9B1BD}a.button,button.button{background:#9DBBF0;border-color:#9DBBF0;color:#12161C}a.button.line,button.button.line{background:none;color:#9DBBF0}.code{border-color:#5A6170}.web{color:#9DBBF0}}
+  </style>
+</head>
+<body>
+<main>
+  <div style="font-size:44px" aria-hidden="true">🧳</div>
+  <h1>모두의 편안한여행 초대</h1>
+  <div id="ready">
+    <p>앱을 설치한 뒤 <strong>이 페이지로 돌아와</strong> ②번을 눌러야 일정이 들어옵니다.</p>
+    <a class="button line" id="install" href="https://play.google.com/apps/internaltest/4701220103711267468">① 앱 설치하기</a>
+    <a class="button" id="open" href="#">② 일정 같이 보기</a>
+    <div class="code" id="code" aria-label="초대 코드"></div>
+    <button type="button" class="button line" id="copy">초대 코드 복사</button>
+    <small>②번이 안 되면 앱의 내 여행 → “초대 코드로 참여”에 이 코드를 넣어 주세요.</small>
+    <a class="web" id="web" href="./">앱 없이 웹에서 보기</a>
+  </div>
+  <p id="broken" hidden>초대 링크가 올바르지 않습니다. 초대한 사람에게 다시 받아 주세요.</p>
+</main>
+<script src="./join.js"></script>
+</body>
+</html>

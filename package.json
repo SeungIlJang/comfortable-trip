@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "homepage": "https://seungiljang.github.io/comfortable-trip/",
+  "syncUrl": "https://comfortable-trip-sync.season-masil.workers.dev",
   "liveUpdate": {
     "nativeApi": 2
   },

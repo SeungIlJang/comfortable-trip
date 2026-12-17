@@ -1,0 +1,12 @@
+{
+  // 배포 방법은 docs/SYNC.md
+  "name": "comfortable-trip-sync",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "d1_databases": [
+    // database_id는 `wrangler d1 create comfortable-trip-sync`가 알려 준 값(비밀이 아니다)
+    { "binding": "DB", "database_name": "comfortable-trip-sync", "database_id": "e1dc45df-70ac-4386-9224-20839c2b4227", "migrations_dir": "migrations" }
+  ],
+  // 400일 동안 아무도 고치지 않은 방을 지운다 (매일 한 번)
+  "triggers": { "crons": ["17 3 * * *"] }
+}

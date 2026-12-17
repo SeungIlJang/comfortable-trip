@@ -146,7 +146,7 @@ test('content changes are reflected: checking items updates the message, buying 
   assert.equal(departure.title, '오늘 출발해요 · 운전면허증 챙기셨나요?')
 })
 
-const busan = () => readTripText(readFileSync(new URL('../samples/busan-test-2026-12-16.trip.json', import.meta.url), 'utf8')).doc
+const busan = () => readTripText(readFileSync(new URL('./fixtures/busan-test-2026-12-16.trip.json', import.meta.url), 'utf8')).doc
 const during = list => list.filter(entry => ['bookings', 'checkout', 'undecided', 'items', 'evening'].includes(entry.kind))
 
 test('during the trip: bookings before they start, checkout, and undecided places', () => {
